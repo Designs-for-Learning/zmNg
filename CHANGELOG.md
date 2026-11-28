@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.16 (2026-11-28)
+
 **Fixed:**
 
 - **Security (Android and iOS apps):** Capacitor, the framework behind
