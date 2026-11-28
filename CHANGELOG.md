@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (Android and iOS apps):** Capacitor, the framework behind
+  the mobile apps, moves from 7.6.9 to 7.6.11 (GHSA-jjx3-p5hf-mvvc,
+  High; GHSA-2wpp-cw6c-mj9q). In older releases, web content shown
+  inside the app could use internal addresses to run script with the
+  app's permissions, read files the app can read, or crash the Android
+  app. The app only shows its own screens and media from your
+  ZoneMinder server, so exposure was low; the update closes it.
+- **Security (translations):** i18next, the library that shows the app
+  in English, German, Spanish, French and Chinese, moves from 25.7.2
+  to 27.2.10 (CVE-2026-63402, GHSA-q76c-gcvw-89x9,
+  GHSA-5jr9-983r-c8x4). Older releases could be crashed or slowed
+  down by crafted translation data, language codes or text. The app
+  ships its translations built in and does not merge outside
+  translation data, so exposure was low; the update keeps security
+  scans clean. Translations and language switching work as before.
+
 ## zmNg-1.2.15 (2026-11-23)
 
 **Fixed:**
