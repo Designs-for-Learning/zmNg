@@ -30,6 +30,10 @@ i18n
       zh: { translation: zhTranslation },
     },
 
+    // Some strings are intentionally blank (password placeholder);
+    // i18next 27 would otherwise show the key in their place.
+    returnEmptyString: true,
+
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
     },
