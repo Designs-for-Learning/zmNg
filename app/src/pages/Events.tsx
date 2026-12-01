@@ -151,9 +151,13 @@ export default function Events() {
     monitorId: effectiveMonitorId,
   }), [filters, effectiveMonitorId]);
 
+  // Use pagination hook for manual "Load More" button
+  const { eventLimit: currentEventLimit, batchSize, isLoadingMore, loadNextPage } = useEventPagination({
+    defaultLimit: settings.defaultEventLimit || 100,
+  });
+
   // Fetch events with configured limit
   // Include effectiveMonitorId and group filter state in query key for proper cache invalidation
-  const [currentEventLimit, setCurrentEventLimit] = useState(settings.defaultEventLimit || 100);
   const { data: eventsData, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: ['events', filters, currentEventLimit, effectiveMonitorId, isGroupFilterActive],
     queryFn: () =>
@@ -171,20 +175,15 @@ export default function Events() {
     placeholderData: keepPreviousData,
   });
 
-  // Use pagination hook for manual "Load More" button
-  const { eventLimit, batchSize, isLoadingMore, loadNextPage } = useEventPagination({
-    defaultLimit: settings.defaultEventLimit || 100,
-  });
-
-  // Sync pagination limit with query when it changes
-  useEffect(() => {
-    if (eventLimit !== currentEventLimit) {
-      setCurrentEventLimit(eventLimit);
-    }
-  }, [eventLimit, currentEventLimit]);
-
   // Pull-to-refresh gesture
-  const pullToRefresh = usePullToRefresh({
+  const {
+    containerRef: pullContainerRef,
+    bind: bindPullToRefresh,
+    isPulling,
+    isRefreshing,
+    pullDistance,
+    threshold: pullThreshold,
+  } = usePullToRefresh({
     onRefresh: async () => {
       await refetch();
     },
@@ -243,6 +242,7 @@ export default function Events() {
   useEffect(() => {
     const paramView = searchParams.get('view');
     if (paramView !== 'montage') return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- applies ?view=montage and persists it in one step; runs before the settings sync effect below
     setViewMode('montage');
     if (currentProfile) {
       updateSettings(currentProfile.id, { eventsViewMode: 'montage' });
@@ -251,6 +251,7 @@ export default function Events() {
 
   useEffect(() => {
     if (!currentProfile) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets view and grid on profile switch next to useEventMontageGrid's setters, same as EventMontage
     setViewMode(settings.eventsViewMode);
     gridControls.setGridCols(settings.eventMontageGridCols);
     gridControls.setCustomCols(settings.eventMontageGridCols.toString());
@@ -311,16 +312,16 @@ export default function Events() {
       <div
         ref={(el) => {
           parentRef.current = el;
-          pullToRefresh.containerRef.current = el;
+          pullContainerRef.current = el;
         }}
-        {...pullToRefresh.bind()}
+        {...bindPullToRefresh()}
         className="h-full overflow-auto p-3 sm:p-4 md:p-6 relative touch-pan-y"
       >
         <PullToRefreshIndicator
-          isPulling={pullToRefresh.isPulling}
-          isRefreshing={pullToRefresh.isRefreshing}
-          pullDistance={pullToRefresh.pullDistance}
-          threshold={pullToRefresh.threshold}
+          isPulling={isPulling}
+          isRefreshing={isRefreshing}
+          pullDistance={pullDistance}
+          threshold={pullThreshold}
         />
         <div className="flex flex-col gap-3 sm:gap-4 mb-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

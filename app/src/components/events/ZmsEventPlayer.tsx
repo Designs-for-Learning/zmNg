@@ -56,6 +56,10 @@ interface ZmsEventPlayerProps {
   className?: string;
 }
 
+function newConnKey(): string {
+  return Math.floor(Math.random() * 1000000).toString();
+}
+
 export function ZmsEventPlayer({
   portalUrl,
   eventId,
@@ -74,11 +78,13 @@ export function ZmsEventPlayer({
   const [isPlaying, setIsPlaying] = useState(true);
   const [playbackSpeed, setPlaybackSpeed] = useState(100); // 100 = 1x speed
 
-  // Generate unique connection key for this stream (regenerate on speed change)
-  const connKey = useMemo(
-    () => Math.floor(Math.random() * 1000000).toString(),
-    [playbackSpeed]
-  );
+  // Unique connection key for this stream, regenerated on speed change
+  const [connKey, setConnKey] = useState(newConnKey);
+  const changePlaybackSpeed = (speed: number) => {
+    if (speed === playbackSpeed) return;
+    setPlaybackSpeed(speed);
+    setConnKey(newConnKey());
+  };
 
   // Calculate alarm frame positions for progress bar
   const alarmFramePositions = useMemo(() => {
@@ -156,7 +162,7 @@ export function ZmsEventPlayer({
     } catch {
       // Status query failed — ignore and retry next tick
     }
-  }, [portalUrl, connKey, token, apiUrl, totalFrames]);
+  }, [portalUrl, connKey, token, apiUrl, totalFrames, sendCommand]);
 
   useEffect(() => {
     if (isPlaying) {
@@ -237,7 +243,7 @@ export function ZmsEventPlayer({
 
   // Speed presets
   // Pinch-to-zoom and pan for ZMS image
-  const zoomPan = useZoomPan({ maxScale: 4 });
+  const { ref: zoomRef, innerRef: zoomInnerRef, ...zoomPan } = useZoomPan({ maxScale: 4 });
 
   const speedPresets = [
     { label: '0.25x', value: 25 },
@@ -251,11 +257,11 @@ export function ZmsEventPlayer({
     <div className={className}>
       {/* Video Display */}
       <Card
-        ref={zoomPan.ref}
+        ref={zoomRef}
         className="overflow-hidden shadow-2xl border-0 ring-1 ring-border/20 bg-black touch-none relative"
       >
         <div className="aspect-video relative bg-black">
-          <div ref={zoomPan.innerRef}>
+          <div ref={zoomInnerRef}>
             <img
               src={zmsUrl}
               alt={t('event_detail.event_playback')}
@@ -369,7 +375,7 @@ export function ZmsEventPlayer({
                 key={preset.value}
                 variant={playbackSpeed === preset.value ? 'default' : 'outline'}
                 size="sm"
-                onClick={() => setPlaybackSpeed(preset.value)}
+                onClick={() => changePlaybackSpeed(preset.value)}
               >
                 {preset.label}
               </Button>

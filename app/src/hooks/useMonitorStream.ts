@@ -50,7 +50,7 @@ export function useMonitorStream({
   const bandwidth = useBandwidthSettings();
   const accessToken = useAuthStore((state) => state.accessToken);
 
-  const [cacheBuster, setCacheBuster] = useState(Date.now());
+  const [cacheBuster, setCacheBuster] = useState(() => Date.now());
   const [displayedImageUrl, setDisplayedImageUrl] = useState<string>('');
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -68,6 +68,7 @@ export function useMonitorStream({
   // Reset cacheBuster when connKey changes (new connection)
   useEffect(() => {
     if (connKey !== 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Date.now() is impure, so the new cache-buster cannot be computed during render
       setCacheBuster(Date.now());
     }
   }, [connKey]);
@@ -111,6 +112,7 @@ export function useMonitorStream({
 
     // In streaming mode or if no URL, just use the streamUrl directly
     if (settings.viewMode !== 'snapshot') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- same state the async snapshot preload below sets; streaming mode takes the URL directly
       setDisplayedImageUrl(streamUrl);
       return;
     }
