@@ -6,7 +6,7 @@ authors = ["you"]
 license = ""
 repository = ""
 edition = "2021"
-rust-version = "1.90"
+rust-version = "1.94"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -15,18 +15,18 @@ name = "app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2.7.6", features = [] }
+tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
 serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
 # When running `cargo update`, also update matching @tauri-apps/* packages in package.json.
-tauri = { version = "2.12.7", features = ["devtools"] }
+tauri = { version = "2.13.0", features = ["devtools"] }
 tauri-plugin-log = "2.10.2"
 tauri-plugin-http = { version = "2.9.0", features = ["dangerous-settings"] }
-tauri-plugin-fs = "2.7.1"
-tauri-plugin-dialog = "2.8.4"
+tauri-plugin-fs = "2.8.0"
+tauri-plugin-dialog = "2.9.0"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6.4"
