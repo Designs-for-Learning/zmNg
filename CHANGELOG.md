@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.19 (2026-12-01)
+
+**Changed:**
+
+- **Code clean-up, nothing new to see:** the app's automated code
+  checks had been failing for several releases, which made real
+  problems harder to spot. The code is tidied so the checks pass
+  again. Nothing should look or work differently. The clean-up touched
+  how a few screens keep themselves up to date (dashboard widgets,
+  the monitor settings dialog, the kiosk PIN pad, the Timeline Reset
+  button, the Events list and its Load More button, playback speed
+  on event video, and theme switching), so if any of those behaves
+  differently from 1.2.18, please report it.
+
 ## zmNg-1.2.18 (2026-12-01)
 
 **Fixed:**
