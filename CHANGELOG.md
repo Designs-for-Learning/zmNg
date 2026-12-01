@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (Linux desktop app):** the framework behind the Windows,
+  macOS and Linux app moves from Tauri 2.12.7 to 2.13.0, with its file
+  and save-dialog plugins updated to match. On Linux this replaces an
+  older copy of the GLib system library bindings that could crash when
+  reading one kind of text list (RUSTSEC-2024-0429). The app never
+  used that code, so exposure was low; the update keeps security scans
+  clean. Downloads and the save dialog work as before.
+
 ## zmNg-1.2.17 (2026-12-01)
 
 **Fixed:**
