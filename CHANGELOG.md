@@ -2,6 +2,28 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (page navigation):** React Router, the library that moves
+  between the app's screens, moves from 7.18.2 to 7.18.7
+  (CVE-2026-139998, CVE-2026-139994 to -139997, CVE-2026-139999).
+  Older releases could be slowed down by a very long, crafted address.
+  The other advisories in this batch apply to server-rendered sites,
+  which the app is not. Navigation works as before.
+- **Security (live connections):** the WebSocket libraries used for
+  connections to your server are updated: ws moves from 8.21 to
+  8.23.1 (CVE-2026-140009) and websocket-driver from 0.8.0 to 0.8.2
+  (CVE-2026-140000, -140001, -140002). Older releases could be made
+  to use unbounded memory by a misbehaving server. The app's web,
+  Android, iOS and desktop builds use the WebView's own WebSocket, so
+  exposure was low; the update keeps security scans clean.
+- **Security (build tools):** the tools used to build the app are
+  updated: Vite 7.3.8 (CVE-2026-140097), cross-spawn 7.1.2
+  (CVE-2026-137199, -137197, -137198), glob 14.0.7 and minimatch
+  11.0.10 (CVE-2026-140006, -140007, -140008). These run only on the
+  build machine and are not part of the installed app; no change for
+  users.
+
 ## zmNg-1.2.16 (2026-11-28)
 
 **Fixed:**
