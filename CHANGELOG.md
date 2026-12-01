@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.17 (2026-12-01)
+
 **Fixed:**
 
 - **Security (page navigation):** React Router, the library that moves
