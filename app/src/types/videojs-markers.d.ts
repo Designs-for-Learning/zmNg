@@ -5,7 +5,8 @@
  * that adds timeline markers to video.js players.
  */
 
-import type videojs from 'video.js';
+// Module file, so the declaration below augments 'video.js'.
+export {};
 
 // Extend the videojs Player type with markers plugin
 declare module 'video.js' {

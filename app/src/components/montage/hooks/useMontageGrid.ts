@@ -309,7 +309,7 @@ export function useMontageGrid({
   // onLayoutChange fires on EVERY re-render due to RGL compaction.
   // Do NOT persist here — it overwrites our layout with compacted positions.
   const handleLayoutChange = useCallback(
-    (_nextLayout: Layout[]) => { /* no-op */ },
+    () => { /* no-op */ },
     []
   );
 

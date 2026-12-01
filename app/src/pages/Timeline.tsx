@@ -200,7 +200,7 @@ export default function Timeline() {
       selectable: true,
       tooltip: {
         followMouse: true,
-        overflowMethod: 'cap' as 'cap',
+        overflowMethod: 'cap' as const,
       },
       groupOrder: (a: TimelineGroup, b: TimelineGroup) => {
         return parseInt(a.id) - parseInt(b.id);

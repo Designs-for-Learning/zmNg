@@ -12,7 +12,7 @@ import type { ApiClient } from '../../api/client';
 
 // Mock the API client
 vi.mock('../../api/client', () => ({
-  createApiClient: vi.fn((_baseURL: string) => {
+  createApiClient: vi.fn(() => {
     return {
       get: vi.fn(),
       post: vi.fn(),

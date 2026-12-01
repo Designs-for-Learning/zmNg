@@ -14,11 +14,11 @@ export class SSLTrustWeb extends WebPlugin implements SSLTrustPlugin {
     return { enabled: false };
   }
 
-  async setTrustedFingerprint(_options: { fingerprint: string | null }): Promise<void> {
+  async setTrustedFingerprint(): Promise<void> {
     // No-op on web
   }
 
-  async getServerCertFingerprint(_options: { url: string }): Promise<CertInfo> {
+  async getServerCertFingerprint(): Promise<CertInfo> {
     throw new Error('Certificate fingerprint retrieval is not available on web');
   }
 }

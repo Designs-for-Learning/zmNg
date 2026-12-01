@@ -68,8 +68,9 @@ When('I click the Add button in the dialog', async ({ page }) => {
   await expect(dialog).not.toBeVisible({ timeout: testConfig.timeouts.element });
 });
 
-Then('the widget {string} should appear on the dashboard', async ({ page }, _title: string) => {
-  await expect(page.locator('.react-grid-item').filter({ hasText: lastWidgetTitle }))
+Then('the widget {string} should appear on the dashboard', async ({ page }, title: string) => {
+  // The feature names a base title; the widget was created with a unique suffix.
+  await expect(page.locator('.react-grid-item').filter({ hasText: lastWidgetTitle }), `widget "${title}"`)
     .toBeVisible({ timeout: testConfig.timeouts.element });
 });
 

@@ -11,7 +11,8 @@ describe('cn (className merger)', () => {
   });
 
   it('handles conditional classes', () => {
-    expect(cn('foo', false && 'bar', 'baz')).toBe('foo baz');
+    const isActive: boolean = false;
+    expect(cn('foo', isActive && 'bar', 'baz')).toBe('foo baz');
   });
 
   it('handles objects with boolean values', () => {

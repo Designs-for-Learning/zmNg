@@ -99,7 +99,7 @@ export function VideoPlayer({
         // Check if player has markers to remove
         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- same reason as above
         (player as any).markers?.removeAll?.();
-      } catch (err) {
+      } catch {
         // Ignore - markers plugin might not be fully initialized
       }
     }
@@ -211,7 +211,7 @@ export function VideoPlayer({
           log.videoPlayer('Video markers initialized', LogLevel.INFO, { count: markers.length });
         }
 
-        onReady && onReady(player);
+        onReady?.(player);
       });
 
       // Handle errors

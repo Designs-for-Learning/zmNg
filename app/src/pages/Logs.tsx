@@ -284,7 +284,7 @@ export default function Logs() {
                 text: logText,
                 dialogTitle: t('logs.share_dialog_title'),
             });
-        } catch (error) {
+        } catch {
             toast({
                 title: t('common.error'),
                 description: t('logs.share_failed'),

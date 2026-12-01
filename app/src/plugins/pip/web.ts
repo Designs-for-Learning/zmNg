@@ -7,11 +7,7 @@ export class PipWeb extends WebPlugin implements PipPlugin {
     return { supported: false };
   }
 
-  async enterPip(_options: {
-    url: string;
-    position?: number;
-    aspectRatio?: string;
-  }): Promise<{ position: number }> {
+  async enterPip(): Promise<{ position: number }> {
     throw new Error('Native PiP is not available on web');
   }
 }

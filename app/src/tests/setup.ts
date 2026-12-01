@@ -55,7 +55,7 @@ class MockWebSocket {
     }, 0);
   }
 
-  send(_data: string) {
+  send() {
     // Mock send
   }
 

@@ -20,6 +20,7 @@ import { log, LogLevel } from './logger';
  * @param _apiUrl - Unused parameter (kept for backwards compatibility)
  * @returns Normalized URL with protocol
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- buildUrl and every stream/image URL helper still pass apiUrl through; dropping it is an API change across ~30 files
 export function normalizePortalUrl(portalUrl: string, _apiUrl?: string): string {
   let baseUrl = portalUrl;
 

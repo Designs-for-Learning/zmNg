@@ -154,7 +154,7 @@ export async function getManagedConfig(): Promise<ManagedConfig | null> {
  * Wait for managed config to become available.
  * Returns immediately if navigator.managed is present, otherwise returns null.
  */
-export function waitForManagedConfig(_timeoutMs = 2000): Promise<ManagedConfig | null> {
+export function waitForManagedConfig(): Promise<ManagedConfig | null> {
   return getManagedConfig();
 }
 

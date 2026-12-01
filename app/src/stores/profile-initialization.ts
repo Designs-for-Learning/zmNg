@@ -191,7 +191,7 @@ export async function handleProfileRehydration(
 
   // Check for managed config (Chrome kiosk deployment via Google Admin).
   try {
-    const managedConfig = await waitForManagedConfig(2000);
+    const managedConfig = await waitForManagedConfig();
     if (managedConfig) {
       safeLog('Managed config detected, provisioning', LogLevel.INFO);
       const profileId = await applyManagedConfig(managedConfig);

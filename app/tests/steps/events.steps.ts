@@ -311,7 +311,7 @@ Then('I should see the background task drawer if download was triggered', async 
   try {
     await expect(drawer.first()).toBeVisible({ timeout: testConfig.timeouts.transition * 2 });
     log.info('E2E: Background task drawer visible', { component: 'e2e' });
-  } catch (error) {
+  } catch {
     // Download might have failed instantly or completed too quickly
     // Check if there's any sign the download was attempted
     const hasAnyDrawerElement = await page.locator('[data-testid^="background-task"]').count();

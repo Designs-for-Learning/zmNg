@@ -42,7 +42,7 @@ const WHITELIST_KEYS = [
 /**
  * Redacts password fields completely
  */
-function redactPassword(_value: unknown): string {
+function redactPassword(): string {
     return '[REDACTED]';
 }
 
@@ -245,7 +245,7 @@ export function sanitizeObject(obj: unknown): unknown {
         if (isSensitive) {
             // Determine if it's a password or token
             if (lowerKey.includes('password') || lowerKey.includes('pass') || lowerKey.includes('pwd')) {
-                sanitized[key] = redactPassword(value);
+                sanitized[key] = redactPassword();
             } else {
                 // Token-like field
                 sanitized[key] = redactToken(value);
