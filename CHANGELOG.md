@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.18 (2026-12-01)
+
 **Fixed:**
 
 - **Security (Linux desktop app):** the framework behind the Windows,
