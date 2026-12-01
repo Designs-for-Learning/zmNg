@@ -6,7 +6,7 @@
  * but stored independently under timelinePageFilters.
  */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
 import { useCurrentProfile } from './useCurrentProfile';
 import { useSettingsStore } from '../stores/settings';
 
@@ -39,8 +39,13 @@ export function useTimelineFilters(): UseTimelineFiltersReturn {
   const [endDateInput, _setEndDate] = useState('');
   const [onlyDetectedObjects, _setOnlyDetected] = useState(false);
 
-  const profileIdRef = useRef<string | null>(null);
-  profileIdRef.current = currentProfile?.id ?? null;
+  // Latest profile id for the stable setters below; synced before any
+  // event handler can run.
+  const profileId = currentProfile?.id ?? null;
+  const profileIdRef = useRef<string | null>(profileId);
+  useLayoutEffect(() => {
+    profileIdRef.current = profileId;
+  }, [profileId]);
 
   const setSelectedMonitorIds = useCallback((ids: string[]) => {
     _setMonitorIds(ids);
@@ -71,6 +76,7 @@ export function useTimelineFilters(): UseTimelineFiltersReturn {
     if (settingsKey === prevSettingsRef.current) return;
     prevSettingsRef.current = settingsKey;
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restores saved filters after mount/profile switch; doing it during render would change the first query the page sends
     _setMonitorIds(saved.monitorIds);
     _setStartDate(saved.startDateTime);
     _setEndDate(saved.endDateTime);

@@ -35,9 +35,8 @@ export const TimelineWidget = memo(function TimelineWidget() {
     const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
     const containerRef = useRef<HTMLDivElement>(null);
     
-    // Use ref for "now" to avoid infinite re-renders - updated when range changes
-    const nowRef = useRef(new Date());
-    const now = nowRef.current;
+    // "now" is fixed until the range changes, to avoid infinite re-renders
+    const [now, setNow] = useState(() => new Date());
 
     // Track container resize to force chart re-render (debounced to prevent infinite loops)
     useEffect(() => {
@@ -77,16 +76,18 @@ export const TimelineWidget = memo(function TimelineWidget() {
         refetchInterval: bandwidth.timelineHeatmapInterval,
     });
 
-    // Quick range handlers - update nowRef when range changes
+    // Quick range handlers - reset "now" when range changes
     const setRange = useCallback((hours: number, range: TimeRange) => {
-        nowRef.current = new Date();
-        setStart(subHours(nowRef.current, hours));
+        const nextNow = new Date();
+        setNow(nextNow);
+        setStart(subHours(nextNow, hours));
         setSelectedRange(range);
     }, []);
 
     const setRangeDays = useCallback((days: number, range: TimeRange) => {
-        nowRef.current = new Date();
-        setStart(subDays(nowRef.current, days));
+        const nextNow = new Date();
+        setNow(nextNow);
+        setStart(subDays(nextNow, days));
         setSelectedRange(range);
     }, []);
 

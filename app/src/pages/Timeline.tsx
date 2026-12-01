@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useRef } from 'react';
+import { useMemo, useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { getEvents } from '../api/events';
@@ -36,6 +36,14 @@ interface TimelineGroup {
   style?: string;
 }
 
+/** Default window: the last 24 hours, as datetime-local input values. */
+function makeDefaultDates() {
+  return {
+    start: format(subDays(new Date(), 1), "yyyy-MM-dd'T'HH:mm"),
+    end: format(new Date(), "yyyy-MM-dd'T'HH:mm"),
+  };
+}
+
 export default function Timeline() {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -48,13 +56,10 @@ export default function Timeline() {
     clearFilters, activeFilterCount,
   } = useTimelineFilters();
 
-  // Stable default dates — computed once, not every render
-  const defaultDates = useRef({
-    start: format(subDays(new Date(), 1), "yyyy-MM-dd'T'HH:mm"),
-    end: format(new Date(), "yyyy-MM-dd'T'HH:mm"),
-  });
-  const startDate = startDateInput || defaultDates.current.start;
-  const endDate = endDateInput || defaultDates.current.end;
+  // Stable default dates — computed once, refreshed by the Reset button
+  const [defaultDates, setDefaultDates] = useState(makeDefaultDates);
+  const startDate = startDateInput || defaultDates.start;
+  const endDate = endDateInput || defaultDates.end;
 
   // Fetch monitors
   const { data: monitorsData } = useQuery({
@@ -261,7 +266,7 @@ export default function Timeline() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button onClick={() => { clearFilters(); defaultDates.current = { start: format(subDays(new Date(), 1), "yyyy-MM-dd'T'HH:mm"), end: format(new Date(), "yyyy-MM-dd'T'HH:mm") }; }} variant="outline" size="sm" className="h-8 sm:h-9" data-testid="timeline-reset-button">
+          <Button onClick={() => { clearFilters(); setDefaultDates(makeDefaultDates()); }} variant="outline" size="sm" className="h-8 sm:h-9" data-testid="timeline-reset-button">
             <RefreshCw className="h-4 w-4 sm:mr-2" />
             <span className="hidden sm:inline">{t('common.reset')}</span>
           </Button>

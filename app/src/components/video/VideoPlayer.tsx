@@ -44,29 +44,28 @@ export function VideoPlayer({
   const userStreamingPreference = rawSettings?.streamingMethod ?? 'auto';
 
   // Determine streaming method: WebRTC if supported and enabled, otherwise MJPEG
-  const lastLoggedRef = useRef<string>('');
   const streamingMethod = useMemo(() => {
     const canUseWebRTC =
       userStreamingPreference !== 'mjpeg' &&
       monitor.Go2RTCEnabled === true &&
       !!profile?.go2rtcUrl;
 
-    const method = canUseWebRTC ? 'webrtc' : 'mjpeg';
+    return canUseWebRTC ? 'webrtc' : 'mjpeg';
+  }, [userStreamingPreference, monitor.Go2RTCEnabled, profile?.go2rtcUrl]);
 
-    // Log once per monitor/method combination
-    const logKey = `${monitor.Id}-${method}`;
-    if (lastLoggedRef.current !== logKey) {
-      lastLoggedRef.current = logKey;
-      log.videoPlayer(`Streaming: ${method === 'webrtc' ? 'WebRTC' : 'MJPEG'}`, LogLevel.INFO, {
-        monitorId: monitor.Id,
-        monitorName: monitor.Name,
-        monitorGo2RTCEnabled: monitor.Go2RTCEnabled,
-        ...(method === 'webrtc' && { go2rtcUrl: profile?.go2rtcUrl }),
-      });
-    }
-
-    return method;
-  }, [userStreamingPreference, monitor.Go2RTCEnabled, monitor.Id, monitor.Name, profile?.go2rtcUrl]);
+  // Log once per monitor/method combination
+  const lastLoggedRef = useRef<string>('');
+  useEffect(() => {
+    const logKey = `${monitor.Id}-${streamingMethod}`;
+    if (lastLoggedRef.current === logKey) return;
+    lastLoggedRef.current = logKey;
+    log.videoPlayer(`Streaming: ${streamingMethod === 'webrtc' ? 'WebRTC' : 'MJPEG'}`, LogLevel.INFO, {
+      monitorId: monitor.Id,
+      monitorName: monitor.Name,
+      monitorGo2RTCEnabled: monitor.Go2RTCEnabled,
+      ...(streamingMethod === 'webrtc' && { go2rtcUrl: profile?.go2rtcUrl }),
+    });
+  }, [streamingMethod, monitor.Id, monitor.Name, monitor.Go2RTCEnabled, profile?.go2rtcUrl]);
 
   const [go2rtcFailed, setGo2rtcFailed] = useState(false);
   const effectiveStreamingMethod = go2rtcFailed ? 'mjpeg' : streamingMethod;
@@ -88,12 +87,14 @@ export function VideoPlayer({
         monitorId: monitor.Id,
         error: go2rtcStream.error,
       });
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- latches a failure reported by useGo2RTCStream's state, and logs it once
       setGo2rtcFailed(true);
     }
   }, [streamingMethod, go2rtcStream.state, go2rtcStream.error, go2rtcFailed, monitor.Id]);
 
   // Reset failure state when monitor changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- must run after the fallback effect above in the same commit, or a stale go2rtc error could latch onto the new monitor
     setGo2rtcFailed(false);
   }, [monitor.Id]);
 

@@ -77,9 +77,9 @@ function MontageMonitorComponent({
   });
 
   // Reset image loaded state when connKey changes (new stream connection)
-  const prevConnKeyForLoadRef = useRef(0);
-  if (connKey !== 0 && connKey !== prevConnKeyForLoadRef.current) {
-    prevConnKeyForLoadRef.current = connKey;
+  const [prevConnKeyForLoad, setPrevConnKeyForLoad] = useState(0);
+  if (connKey !== 0 && connKey !== prevConnKeyForLoad) {
+    setPrevConnKeyForLoad(connKey);
     if (imageLoaded) {
       setImageLoaded(false);
     }

@@ -9,7 +9,7 @@
  * - Callbacks for prev/next navigation
  */
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useDrag } from '@use-gesture/react';
 
 interface UseSwipeNavigationOptions {
@@ -27,13 +27,10 @@ export function useSwipeNavigation({
 }: UseSwipeNavigationOptions) {
   const [isSwiping, setIsSwiping] = useState(false);
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null);
-  const swipeDistance = useRef(0);
 
   const bind = useDrag(
     ({ movement: [mx], direction: [xDir], last, velocity: [vx] }) => {
       if (!enabled) return;
-
-      swipeDistance.current = mx;
 
       if (!last) {
         // During drag
@@ -56,8 +53,6 @@ export function useSwipeNavigation({
             onSwipeLeft();
           }
         }
-
-        swipeDistance.current = 0;
       }
     },
     {
@@ -71,7 +66,6 @@ export function useSwipeNavigation({
     bind,
     isSwiping,
     swipeDirection,
-    swipeDistance: swipeDistance.current,
     threshold,
   };
 }

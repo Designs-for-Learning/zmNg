@@ -6,7 +6,7 @@
  * The "Filter" button syncs to URL params for deep linking.
  */
 
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, useLayoutEffect } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { useCurrentProfile } from './useCurrentProfile';
 import { useSettingsStore } from '../stores/settings';
@@ -78,8 +78,13 @@ export function useEventFilters(): UseEventFiltersReturn {
 
   // Wrapped setters that also save to settings store immediately.
   // No effects needed — saves happen synchronously on user action.
-  const profileIdRef = useRef<string | null>(null);
-  profileIdRef.current = currentProfile?.id ?? null;
+  // Latest profile id for the stable setters below; synced before any
+  // event handler can run.
+  const profileId = currentProfile?.id ?? null;
+  const profileIdRef = useRef<string | null>(profileId);
+  useLayoutEffect(() => {
+    profileIdRef.current = profileId;
+  }, [profileId]);
 
   const setSelectedMonitorIds = useCallback((ids: string[]) => {
     _setMonitorIds(ids);
@@ -133,6 +138,7 @@ export function useEventFilters(): UseEventFiltersReturn {
     if (settingsKey === prevSettingsRef.current) return;
     prevSettingsRef.current = settingsKey;
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restores saved filters after mount/profile switch; doing it during render would change the first query the page sends
     _setMonitorIds(saved.monitorIds);
     _setTagIds(saved.tagIds);
     _setStartDate(saved.startDateTime);
@@ -159,6 +165,7 @@ export function useEventFilters(): UseEventFiltersReturn {
         const s = searchParams.get('startDateTime');
         const e = searchParams.get('endDateTime');
         const f = searchParams.get('favorites');
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- applies deep-link URL filters once after mount, ordered after the restore effect above
         _setMonitorIds(m ? m.split(',') : []);
         _setTagIds(t ? t.split(',') : []);
         _setStartDate(s ? formatInputDate(s) : '');
