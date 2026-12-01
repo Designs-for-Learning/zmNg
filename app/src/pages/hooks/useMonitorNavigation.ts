@@ -43,11 +43,12 @@ export function useMonitorNavigation({
   });
 
   // Get enabled monitors list and find current monitor index
+  const monitorList = monitorsData?.monitors;
   const { enabledMonitors, currentIndex, hasPrev, hasNext } = useMemo(() => {
-    if (!monitorsData?.monitors || !currentMonitorId) {
+    if (!monitorList || !currentMonitorId) {
       return { enabledMonitors: [] as MonitorData[], currentIndex: -1, hasPrev: false, hasNext: false };
     }
-    const enabled = filterEnabledMonitors(monitorsData.monitors);
+    const enabled = filterEnabledMonitors(monitorList);
     const idx = enabled.findIndex((m) => m.Monitor.Id === currentMonitorId);
     return {
       enabledMonitors: enabled,
@@ -55,7 +56,7 @@ export function useMonitorNavigation({
       hasPrev: idx > 0,
       hasNext: idx < enabled.length - 1,
     };
-  }, [monitorsData?.monitors, currentMonitorId]);
+  }, [monitorList, currentMonitorId]);
 
   // Navigation callbacks
   const onSwipeLeft = () => {
@@ -83,6 +84,7 @@ export function useMonitorNavigation({
   // Slide animation on monitor change
   useEffect(() => {
     if (!currentMonitorId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- starts the slide animation together with the timer that ends it
     setIsSliding(true);
     const timeout = window.setTimeout(() => setIsSliding(false), 450);
     return () => window.clearTimeout(timeout);

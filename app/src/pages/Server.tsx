@@ -25,7 +25,7 @@ import {
   Square,
   RotateCw,
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getServers, getLoad, getDiskPercent, getDaemonCheck } from '../api/server';
 import { getServerTimeZone } from '../api/time';
@@ -117,12 +117,12 @@ export default function Server() {
   // Find active state
   const activeState = states?.find((s) => s.IsActive === '1');
 
-  // Set default selected action to active state
-  useEffect(() => {
-    if (activeState && !selectedAction) {
-      setSelectedAction(activeState.Name);
-    }
-  }, [activeState, selectedAction]);
+  // Default the selected action to the active state
+  // (adjusted during render, not in an effect)
+  // The Name check keeps an empty name from re-setting '' on every render.
+  if (activeState?.Name && !selectedAction) {
+    setSelectedAction(activeState.Name);
+  }
 
   const handleApply = () => {
     if (selectedAction) {

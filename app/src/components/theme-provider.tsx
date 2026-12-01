@@ -38,11 +38,10 @@ export function ThemeProvider({
     const resolvedDefault = useMemo(() => profileTheme || defaultTheme, [defaultTheme, profileTheme]);
     const [theme, setTheme] = useState<Theme>(resolvedDefault);
 
-    useEffect(() => {
-        if (profileTheme && profileTheme !== theme) {
-            setTheme(profileTheme);
-        }
-    }, [profileTheme, theme]);
+    // Follow the profile's stored theme (adjusted during render, not in an effect)
+    if (profileTheme && profileTheme !== theme) {
+        setTheme(profileTheme);
+    }
 
     useEffect(() => {
         const root = window.document.documentElement

@@ -5,7 +5,7 @@
  * (no toggle/auto-hide logic needed).
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { useSettingsStore } from '../../../stores/settings';
 import type { Profile } from '../../../api/types';
 import type { ProfileSettings } from '../../../stores/settings';
@@ -28,10 +28,15 @@ export function useFullscreenMode({
 
   const [isFullscreen, setIsFullscreen] = useState(settings.montageIsFullscreen);
 
-  // Update fullscreen state when profile changes
-  useEffect(() => {
-    setIsFullscreen(settings.montageIsFullscreen);
-  }, [currentProfile?.id, settings.montageIsFullscreen]);
+  // Update fullscreen state when profile or stored setting changes
+  // (adjusted during render, not in an effect)
+  const profileId = currentProfile?.id;
+  const storedFullscreen = settings.montageIsFullscreen;
+  const [syncKey, setSyncKey] = useState({ profileId, storedFullscreen });
+  if (syncKey.profileId !== profileId || syncKey.storedFullscreen !== storedFullscreen) {
+    setSyncKey({ profileId, storedFullscreen });
+    setIsFullscreen(storedFullscreen);
+  }
 
   const handleToggleFullscreen = useCallback(
     (fullscreen: boolean) => {

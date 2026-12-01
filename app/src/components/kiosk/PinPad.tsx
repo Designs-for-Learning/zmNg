@@ -26,10 +26,12 @@ export function PinPad({ mode, onSubmit, onCancel, error, cooldownSeconds }: Pin
   const { t } = useTranslation();
   const [pin, setPin] = useState('');
 
-  // Reset pin when mode or error changes
-  useEffect(() => {
+  // Reset pin when mode or error changes (adjusted during render, not in an effect)
+  const [resetKey, setResetKey] = useState({ mode, error });
+  if (resetKey.mode !== mode || resetKey.error !== error) {
+    setResetKey({ mode, error });
     setPin('');
-  }, [mode, error]);
+  }
 
   const title =
     mode === 'set'

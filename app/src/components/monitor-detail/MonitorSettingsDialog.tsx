@@ -6,7 +6,7 @@
  * Editable fields use local state — changes are only sent when Save is pressed.
  */
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
@@ -101,8 +101,11 @@ export function MonitorSettingsDialog({
   const [localEventStartCmd, setLocalEventStartCmd] = useState(monitor.EventStartCommand ?? '');
   const [localEventEndCmd, setLocalEventEndCmd] = useState(monitor.EventEndCommand ?? '');
 
-  // Reset local state when monitor data changes (e.g. after refetch)
-  useEffect(() => {
+  // Reset local state when monitor data changes (e.g. after refetch).
+  // Adjusted during render, not in an effect.
+  const [prevMonitor, setPrevMonitor] = useState(monitor);
+  if (prevMonitor !== monitor) {
+    setPrevMonitor(monitor);
     // Capture tab
     setLocalCapturing(monitor.Capturing ?? 'Always');
     setLocalAnalysing(monitor.Analysing ?? 'None');
@@ -121,7 +124,7 @@ export function MonitorSettingsDialog({
     setLocalOrientation(monitor.Orientation ?? 'ROTATE_0');
     setLocalEventStartCmd(monitor.EventStartCommand ?? '');
     setLocalEventEndCmd(monitor.EventEndCommand ?? '');
-  }, [monitor]);
+  }
 
   // Check if anything changed from server state
   // On ZM 1.38+, Enabled is vestigial — Capturing controls whether the monitor is active

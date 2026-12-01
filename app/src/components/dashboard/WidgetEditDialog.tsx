@@ -10,7 +10,7 @@
  * - Form validation
  */
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import {
     Dialog,
     DialogContent,
@@ -64,14 +64,17 @@ export function WidgetEditDialog({ open, onOpenChange, widget, profileId }: Widg
     const { availableTags, tagsSupported } = useEventTags();
 
     // Filter out deleted monitors
+    const monitorList = monitors?.monitors;
     const enabledMonitors = useMemo(() => {
-        return monitors?.monitors ? filterEnabledMonitors(monitors.monitors) : [];
-    }, [monitors?.monitors]);
+        return monitorList ? filterEnabledMonitors(monitorList) : [];
+    }, [monitorList]);
 
     const isAllTagsSelected = selectedTagIds.includes(ALL_TAGS_FILTER_ID);
 
-    // Reset form when widget changes
-    useEffect(() => {
+    // Reset form when widget changes (adjusted during render, not in an effect)
+    const [prevWidget, setPrevWidget] = useState(widget);
+    if (prevWidget !== widget) {
+        setPrevWidget(widget);
         setTitle(widget.title);
         setSelectedMonitors(
             widget.settings.monitorIds || (widget.settings.monitorId ? [widget.settings.monitorId] : [])
@@ -79,7 +82,7 @@ export function WidgetEditDialog({ open, onOpenChange, widget, profileId }: Widg
         setFeedFit((widget.settings.feedFit as MonitorFeedFit) || 'contain');
         setOnlyDetectedObjects(widget.settings.onlyDetectedObjects || false);
         setSelectedTagIds(widget.settings.tagIds || []);
-    }, [widget]);
+    }
 
     /**
      * Toggle monitor selection

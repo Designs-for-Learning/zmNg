@@ -60,6 +60,7 @@ export function DashboardLayout() {
 
     // Force component to mount properly
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- deliberate one-frame delay: the grid renders only after the first commit so WidthProvider can measure
         setMounted(true);
     }, []);
 
@@ -86,6 +87,7 @@ export function DashboardLayout() {
         // Mark that we're syncing from store - this prevents handleLayoutChange from 
         // writing back to store and causing an infinite loop
         isSyncingFromStoreRef.current = true;
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- store-to-grid sync is paired with the isSyncingFromStoreRef flag and its rAF reset; deriving it during render would break that guard
         setLayout((prev) => (areLayoutsEqual(prev, layouts) ? prev : layouts));
         // Reset the flag after React has processed the state update
         // Use requestAnimationFrame for more predictable timing than queueMicrotask
@@ -104,7 +106,7 @@ export function DashboardLayout() {
 
         // Use ref to access current profileId without adding it to dependencies
         updateLayouts(profileIdRef.current, { lg: nextLayout });
-    }, [areLayoutsEqual, isEditing]);
+    }, [areLayoutsEqual, isEditing, updateLayouts]);
 
     // Merge local layout state with store layouts to ensure newly added widgets
     // always have their correct dimensions. The local state may lag behind the store

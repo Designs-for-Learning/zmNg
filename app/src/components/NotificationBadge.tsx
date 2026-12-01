@@ -31,6 +31,7 @@ export function NotificationBadge() {
 
   useEffect(() => {
     if (unreadCount > prevCountRef.current) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- starts the bell animation together with the timer that ends it; moving the state out would split the pair
       setRingKey((k) => k + 1);
       setIsRinging(true);
       const timeout = setTimeout(() => setIsRinging(false), 3500);

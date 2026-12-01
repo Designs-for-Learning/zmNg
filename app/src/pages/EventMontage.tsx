@@ -145,6 +145,7 @@ export default function EventMontage() {
   useEffect(() => {
     gridControls.setGridCols(settings.eventMontageGridCols);
     gridControls.setCustomCols(settings.eventMontageGridCols.toString());
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets filters on profile switch next to useEventMontageGrid's setters; the filter-persist effect below expects this after commit
     setSelectedMonitorIds(settings.eventMontageFilters.monitorIds);
     setSelectedCause(settings.eventMontageFilters.cause);
     setStartDate(settings.eventMontageFilters.startDate);
