@@ -5,7 +5,7 @@
  * Video-rtc handles protocol negotiation internally (WebRTC+MSE or WebRTC+HLS in parallel).
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { useGo2RTCStream } from '../useGo2RTCStream';
 
@@ -23,9 +23,20 @@ vi.mock('../../lib/logger', () => ({
   },
 }));
 
+// Fields the mocked VideoRTC constructor sets; tests read them and fire the callbacks.
+interface MockVideoRtc {
+  [key: string]: unknown;
+  mode: string;
+  media: string;
+  src: string;
+  onopen: () => void;
+  onclose: () => void;
+  ondisconnect: () => void;
+}
+
 // Mock VideoRTC - use factory function
 vi.mock('../../lib/vendor/go2rtc/video-rtc', () => ({
-  VideoRTC: vi.fn().mockImplementation(function (this: any) {
+  VideoRTC: vi.fn().mockImplementation(function (this: MockVideoRtc) {
     this.mode = '';
     this.media = '';
     this.src = '';
@@ -46,7 +57,7 @@ vi.mock('../../lib/vendor/go2rtc/video-rtc', () => ({
 import { VideoRTC } from '../../lib/vendor/go2rtc/video-rtc';
 
 // Track instances created
-const mockVideoRtcInstances: any[] = [];
+const mockVideoRtcInstances: MockVideoRtc[] = [];
 
 describe('useGo2RTCStream', () => {
   let containerElement: HTMLDivElement;
@@ -56,7 +67,7 @@ describe('useGo2RTCStream', () => {
     mockVideoRtcInstances.splice(0); // Clear array
 
     // Reset mock implementation
-    (VideoRTC as any).mockImplementation(function (this: any) {
+    (VideoRTC as unknown as Mock).mockImplementation(function (this: MockVideoRtc) {
       this.mode = '';
       this.media = '';
       this.src = '';
@@ -83,12 +94,12 @@ describe('useGo2RTCStream', () => {
       configurable: true,
     });
     // Mock appendChild to actually add the child
-    containerElement.appendChild = vi.fn().mockImplementation((child: any) => {
+    containerElement.appendChild = vi.fn().mockImplementation((child: { parentNode: unknown }) => {
       child.parentNode = containerElement;
       return child;
     });
     // Mock removeChild to handle cleanup
-    containerElement.removeChild = vi.fn().mockImplementation((child: any) => {
+    containerElement.removeChild = vi.fn().mockImplementation((child: { parentNode: unknown }) => {
       child.parentNode = null;
       return child;
     });
@@ -269,7 +280,7 @@ describe('useGo2RTCStream', () => {
         useGo2RTCStream({
           go2rtcUrl: 'http://localhost:1984',
           monitorId: '1',
-          containerRef: containerRef as any,
+          containerRef,
           enabled: true,
         })
       );
@@ -356,7 +367,7 @@ describe('useGo2RTCStream', () => {
       const mockVideoElement = document.createElement('video');
 
       // Update mock to include video element
-      (VideoRTC as any).mockImplementation(function (this: any) {
+      (VideoRTC as unknown as Mock).mockImplementation(function (this: MockVideoRtc) {
         this.mode = '';
         this.media = '';
         this.src = '';

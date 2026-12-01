@@ -54,8 +54,9 @@ describe('Mobile Download Logic', () => {
     beforeEach(async () => {
         vi.clearAllMocks();
         // Reset platform to native
-        (Platform as any).isNative = true;
-        (Platform as any).isTauri = false;
+        const mutablePlatform = Platform as unknown as { isNative: boolean; isTauri: boolean };
+        mutablePlatform.isNative = true;
+        mutablePlatform.isTauri = false;
     });
 
     it('should download file using unified HTTP on mobile', async () => {

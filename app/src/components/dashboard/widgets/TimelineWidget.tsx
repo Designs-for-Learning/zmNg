@@ -284,9 +284,9 @@ export const TimelineWidget = memo(function TimelineWidget() {
         fontSize: '12px'
     }), [theme]);
 
-    const tooltipLabelFormatter = useCallback((value: string, payload: readonly any[]) => {
+    const tooltipLabelFormatter = useCallback((value: string, payload: ReadonlyArray<{ payload?: { fullTime?: string } }>) => {
         if (payload && payload[0]) {
-            return payload[0].payload.fullTime;
+            return payload[0].payload!.fullTime;
         }
         return value;
     }, []);

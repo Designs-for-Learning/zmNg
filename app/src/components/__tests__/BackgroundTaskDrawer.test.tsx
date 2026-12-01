@@ -17,7 +17,7 @@ const mockCancelTask = vi.fn();
 const mockRemoveTask = vi.fn();
 
 vi.mock('../../stores/backgroundTasks', () => ({
-  useBackgroundTasks: (selector?: (state: any) => any) => {
+  useBackgroundTasks: (selector?: (state: Record<string, unknown>) => unknown) => {
     const state = {
       tasks: mockTasks,
       drawerState: mockDrawerState,

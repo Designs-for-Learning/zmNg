@@ -153,7 +153,7 @@ describe('formatEventCount', () => {
   });
 
   it('handles null', () => {
-    expect(formatEventCount(null as any)).toBe('0');
+    expect(formatEventCount(null as unknown as number)).toBe('0');
   });
 
   it('floors numbers when dividing', () => {

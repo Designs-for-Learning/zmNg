@@ -31,7 +31,11 @@ vi.mock('../../lib/logger', () => ({
 }));
 
 vi.mock('../../api/monitors', () => ({
-  getStreamUrl: (cgiUrl: string, monitorId: string, options: any) => {
+  getStreamUrl: (
+    cgiUrl: string,
+    monitorId: string,
+    options: { mode?: string; connkey?: number; scale?: number; maxfps?: number; cacheBuster?: number }
+  ) => {
     const params = new URLSearchParams();
     params.set('monitor', monitorId);
     if (options.mode) params.set('mode', options.mode);
@@ -44,7 +48,7 @@ vi.mock('../../api/monitors', () => ({
 }));
 
 vi.mock('../../lib/url-builder', () => ({
-  getZmsControlUrl: (portalUrl: string, command: string, connkey: string, options: any) => {
+  getZmsControlUrl: (portalUrl: string, command: string, connkey: string, options?: { token?: string }) => {
     const params = new URLSearchParams();
     params.set('command', command);
     params.set('connkey', connkey);

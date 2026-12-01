@@ -100,7 +100,7 @@ describe('formatForServer', () => {
     vi.mocked(useProfileStore.getState).mockReturnValue({
       profiles: [{ id: 'profile-1', timezone: 'Invalid/Timezone' }],
       currentProfileId: 'profile-1',
-    } as any);
+    } as unknown as ReturnType<typeof useProfileStore.getState>);
 
     const date = new Date('2024-01-15T10:30:45Z');
     const result = formatForServer(date);
@@ -113,7 +113,7 @@ describe('formatForServer', () => {
     vi.mocked(useProfileStore.getState).mockReturnValue({
       profiles: [],
       currentProfileId: null,
-    } as any);
+    } as unknown as ReturnType<typeof useProfileStore.getState>);
 
     const date = new Date('2024-01-15T10:30:45Z');
     const result = formatForServer(date);

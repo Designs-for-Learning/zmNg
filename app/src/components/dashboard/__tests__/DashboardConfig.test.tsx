@@ -10,7 +10,7 @@ vi.mock('../../../stores/dashboard', () => ({
 }));
 
 vi.mock('../../../stores/profile', () => ({
-  useProfileStore: (selector: (state: { profiles: any[]; currentProfileId: string }) => unknown) =>
+  useProfileStore: (selector: (state: { profiles: unknown[]; currentProfileId: string }) => unknown) =>
     selector({
       profiles: [
         {

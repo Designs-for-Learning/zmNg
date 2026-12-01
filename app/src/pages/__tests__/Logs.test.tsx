@@ -28,7 +28,7 @@ const logs = [
 ];
 
 vi.mock('../../stores/logs', () => ({
-  useLogStore: (selector: (state: { logs: any[]; clearLogs: typeof clearLogs }) => unknown) =>
+  useLogStore: (selector: (state: { logs: unknown[]; clearLogs: typeof clearLogs }) => unknown) =>
     selector({
       logs,
       clearLogs,
@@ -89,7 +89,7 @@ vi.mock('../../stores/settings', () => ({
     theme: 'light',
     logLevel: 1,
   },
-  useSettingsStore: vi.fn((selector: any) => {
+  useSettingsStore: vi.fn((selector: unknown) => {
     if (typeof selector === 'function') {
       return selector({
         profileSettings: {},

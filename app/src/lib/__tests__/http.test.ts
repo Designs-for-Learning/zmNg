@@ -77,7 +77,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"data":"test"}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/data');
 
@@ -101,7 +101,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"id":123}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const body = { name: 'Test', value: 42 };
       const result = await httpRequest('https://example.com/api/create', {
@@ -129,7 +129,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"success":true}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         token: 'secret-token-123',
@@ -150,7 +150,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         params: { page: '1', limit: '10', filter: 'active' },
@@ -171,7 +171,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data?existing=param', {
         params: { new: 'value' },
@@ -192,7 +192,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         params: { page: '1' },
@@ -216,7 +216,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"result":"success"}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/data', {
         responseType: 'json',
@@ -235,7 +235,7 @@ describe('HTTP Client - Web Platform', () => {
         arrayBuffer: vi.fn().mockResolvedValue(mockBuffer),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/image', {
         responseType: 'blob',
@@ -255,7 +255,7 @@ describe('HTTP Client - Web Platform', () => {
         arrayBuffer: vi.fn().mockResolvedValue(mockBuffer),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/binary', {
         responseType: 'arraybuffer',
@@ -273,7 +273,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('plain text response'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/text', {
         responseType: 'text',
@@ -291,7 +291,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"auto":"parse"}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/data');
 
@@ -307,7 +307,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('not valid json'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/data');
 
@@ -325,7 +325,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"error":"Resource not found"}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       try {
         await httpRequest('https://example.com/api/missing');
@@ -347,7 +347,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{"error":"Unauthorized"}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const result = await httpRequest('https://example.com/api/protected', {
         validateStatus: (status) => status === 401,
@@ -366,7 +366,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue(JSON.stringify(errorData)),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       try {
         await httpRequest('https://example.com/api/protected');
@@ -389,7 +389,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       try {
         await httpRequest('https://example.com/api/error');
@@ -420,7 +420,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         headers: {
@@ -449,7 +449,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         method: 'POST',
@@ -473,7 +473,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         method: 'POST',
@@ -500,7 +500,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       await httpRequest('https://example.com/api/data', {
         method: 'POST',
@@ -524,7 +524,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const params = new URLSearchParams({ key1: 'value1', key2: 'value2' });
       await httpRequest('https://example.com/api/data', {
@@ -549,7 +549,7 @@ describe('HTTP Client - Web Platform', () => {
         text: vi.fn().mockResolvedValue('{}'),
       };
 
-      vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+      vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
       const body = { nested: { data: [1, 2, 3] } };
       await httpRequest('https://example.com/api/data', {
@@ -683,7 +683,7 @@ describe('HTTP Client - Tauri Platform', () => {
       text: vi.fn().mockResolvedValue('{"data":"tauri"}'),
     };
 
-    vi.mocked(tauriFetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(tauriFetch).mockResolvedValue(mockResponse as unknown as Response);
 
     const result = await httpRequest('https://example.com/api/data');
 
@@ -706,7 +706,7 @@ describe('HTTP Client - Tauri Platform', () => {
       text: vi.fn().mockResolvedValue('{}'),
     };
 
-    vi.mocked(tauriFetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(tauriFetch).mockResolvedValue(mockResponse as unknown as Response);
 
     try {
       await httpRequest('https://example.com/api/error');
@@ -740,7 +740,7 @@ describe('HTTP Client - Proxy Mode', () => {
       text: vi.fn().mockResolvedValue('{}'),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpRequest('https://example.com/api/data');
 
@@ -763,7 +763,7 @@ describe('HTTP Client - Proxy Mode', () => {
       text: vi.fn().mockResolvedValue('{}'),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpRequest('https://example.com/api/data?param=value');
 
@@ -782,7 +782,7 @@ describe('HTTP Client - Proxy Mode', () => {
       text: vi.fn().mockResolvedValue('{}'),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpRequest('https://zoneminder.example.com:8443/zm/api/data', {
       headers: { 'Custom': 'header' },
@@ -815,7 +815,7 @@ describe('Convenience Methods', () => {
       text: vi.fn().mockResolvedValue('{"data":"test"}'),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpGet('https://example.com/api/data');
 
@@ -834,7 +834,7 @@ describe('Convenience Methods', () => {
       text: vi.fn().mockResolvedValue('{}'),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpPost('https://example.com/api/create', { name: 'test' });
 
@@ -856,7 +856,7 @@ describe('Convenience Methods', () => {
       text: vi.fn().mockResolvedValue('{}'),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpPut('https://example.com/api/update/1', { name: 'updated' });
 
@@ -878,7 +878,7 @@ describe('Convenience Methods', () => {
       text: vi.fn().mockResolvedValue(''),
     };
 
-    vi.mocked(global.fetch).mockResolvedValue(mockResponse as any);
+    vi.mocked(global.fetch).mockResolvedValue(mockResponse as unknown as Response);
 
     await httpDelete('https://example.com/api/delete/1');
 

@@ -20,7 +20,7 @@ vi.mock('../../stores/settings', () => ({
     displayMode: 'normal',
     theme: 'light',
   },
-  useSettingsStore: vi.fn((selector: any) => {
+  useSettingsStore: vi.fn((selector: unknown) => {
     if (typeof selector === 'function') {
       return selector({ profileSettings: {} });
     }
@@ -29,7 +29,7 @@ vi.mock('../../stores/settings', () => ({
 }));
 
 vi.mock('../../stores/profile', () => ({
-  useProfileStore: (selector: (state: any) => unknown) =>
+  useProfileStore: (selector: (state: Record<string, unknown>) => unknown) =>
     selector({
       profiles: [
         {

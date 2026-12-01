@@ -94,7 +94,7 @@ describe('Profile Bootstrap', () => {
         login: vi.fn(),
         accessToken: null,
         setTokens: mockSetTokens,
-      } as any);
+      } as unknown as ReturnType<typeof useAuthStore.getState>);
 
       const profileWithoutCreds = { ...mockProfile, username: undefined, password: undefined };
 
@@ -110,7 +110,7 @@ describe('Profile Bootstrap', () => {
       vi.mocked(useAuthStore.getState).mockReturnValue({
         login: mockLogin,
         accessToken: null,
-      } as any);
+      } as unknown as ReturnType<typeof useAuthStore.getState>);
 
       await bootstrapAuth(mockProfile, mockContext);
 
@@ -133,7 +133,7 @@ describe('Profile Bootstrap', () => {
       vi.mocked(useAuthStore.getState).mockReturnValue({
         login: mockLogin,
         accessToken: null,
-      } as any);
+      } as unknown as ReturnType<typeof useAuthStore.getState>);
 
       // Should not throw
       await bootstrapAuth(mockProfile, mockContext);

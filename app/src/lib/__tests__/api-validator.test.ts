@@ -55,7 +55,7 @@ describe('ApiValidationError', () => {
         received: 'number',
         path: ['name'],
         message: 'Expected string, received number',
-      } as any,
+      } as unknown as z.core.$ZodIssue,
     ]);
 
     const rawData = { name: 123 };
@@ -520,7 +520,7 @@ describe('validateArrayItems', () => {
     it('returns empty array for non-array input', () => {
       const notAnArray = { id: '1', name: 'John', email: 'john@example.com' };
 
-      const result = validateArrayItems(UserSchema, notAnArray as any);
+      const result = validateArrayItems(UserSchema, notAnArray as unknown as unknown[]);
 
       expect(result).toEqual([]);
     });
@@ -528,7 +528,7 @@ describe('validateArrayItems', () => {
     it('logs error for non-array input', () => {
       const notAnArray = { id: '1', name: 'John' };
 
-      validateArrayItems(UserSchema, notAnArray as any);
+      validateArrayItems(UserSchema, notAnArray as unknown as unknown[]);
 
       expect(log.api).toHaveBeenCalledWith(
         'Expected array for validation',
@@ -572,7 +572,7 @@ describe('validateArrayItems', () => {
 
   describe('Context handling', () => {
     it('includes context in error log for non-array', () => {
-      validateArrayItems(UserSchema, {} as any, { endpoint: '/api/users' });
+      validateArrayItems(UserSchema, {} as unknown as unknown[], { endpoint: '/api/users' });
 
       expect(log.api).toHaveBeenCalledWith(
         'Expected array for validation',

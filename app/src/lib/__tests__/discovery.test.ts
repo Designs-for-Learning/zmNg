@@ -54,7 +54,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com');
 
@@ -73,7 +73,7 @@ describe('discoverZoneminder', () => {
         // API check for /api - success
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com');
 
@@ -94,7 +94,7 @@ describe('discoverZoneminder', () => {
         // Login
         .mockResolvedValueOnce({ status: 200, data: { access_token: 'token' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet, post: mockPost });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet, post: mockPost } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com', {
         username: 'admin',
@@ -114,7 +114,7 @@ describe('discoverZoneminder', () => {
       const mockPost = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { access_token: 'token' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet, post: mockPost });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet, post: mockPost } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com', {
         username: 'admin',
@@ -130,7 +130,7 @@ describe('discoverZoneminder', () => {
       const mockPost = vi.fn()
         .mockRejectedValueOnce(new Error('Invalid credentials'));
 
-      (createApiClient as any).mockReturnValue({ get: mockGet, post: mockPost });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet, post: mockPost } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com', {
         username: 'admin',
@@ -145,7 +145,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('https://zm.example.com');
 
@@ -158,7 +158,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('zm.example.com');
 
@@ -175,7 +175,7 @@ describe('discoverZoneminder', () => {
         // HTTP /zm/api - success
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('zm.example.com');
 
@@ -186,7 +186,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockRejectedValueOnce({ status: 401, message: 'Unauthorized' });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com');
 
@@ -199,7 +199,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockRejectedValue(new Error('Not found'));
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       await expect(discoverZoneminder('http://nonexistent.com')).rejects.toThrow(
         DiscoveryError
@@ -210,7 +210,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockRejectedValue(new Error('Connection refused'));
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       try {
         await discoverZoneminder('http://zm.example.com');
@@ -227,7 +227,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com/');
 
@@ -240,7 +240,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com:8080');
 
@@ -253,7 +253,7 @@ describe('discoverZoneminder', () => {
       const mockGet = vi.fn()
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm-server');
 
@@ -267,7 +267,7 @@ describe('discoverZoneminder', () => {
         // login.json succeeds
         .mockResolvedValueOnce({ status: 200 });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       const result = await discoverZoneminder('http://zm.example.com');
 
@@ -279,7 +279,7 @@ describe('discoverZoneminder', () => {
         .mockResolvedValueOnce({ status: 200, data: { version: '1.36.0' } });
       const mockPost = vi.fn();
 
-      (createApiClient as any).mockReturnValue({ get: mockGet, post: mockPost });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet, post: mockPost } as unknown as ApiClient);
 
       await discoverZoneminder('http://zm.example.com');
 
@@ -313,7 +313,7 @@ describe('discoverZoneminder', () => {
         return Promise.reject(error);
       });
 
-      (createApiClient as any).mockReturnValue({ get: mockGet });
+      vi.mocked(createApiClient).mockReturnValue({ get: mockGet } as unknown as ApiClient);
 
       await expect(
         discoverZoneminder('http://zm.example.com', { signal: abortController.signal })
