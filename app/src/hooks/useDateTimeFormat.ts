@@ -15,29 +15,35 @@ import {
 export function useDateTimeFormat() {
   const { settings } = useCurrentProfile();
 
+  // Pass only the fields each formatter reads, so each callback changes
+  // identity only when those fields change.
+  const { dateFormat, timeFormat, customDateFormat, customTimeFormat } = settings;
+
   const fmtDate = useCallback(
-    (date: Date) => formatAppDate(date, settings),
-    [settings.dateFormat, settings.customDateFormat]
+    (date: Date) => formatAppDate(date, { dateFormat, customDateFormat }),
+    [dateFormat, customDateFormat]
   );
 
   const fmtTime = useCallback(
-    (date: Date) => formatAppTime(date, settings),
-    [settings.timeFormat, settings.customTimeFormat]
+    (date: Date) => formatAppTime(date, { timeFormat, customTimeFormat }),
+    [timeFormat, customTimeFormat]
   );
 
   const fmtTimeShort = useCallback(
-    (date: Date) => formatAppTimeShort(date, settings),
-    [settings.timeFormat, settings.customTimeFormat]
+    (date: Date) => formatAppTimeShort(date, { timeFormat, customTimeFormat }),
+    [timeFormat, customTimeFormat]
   );
 
   const fmtDateTime = useCallback(
-    (date: Date) => formatAppDateTime(date, settings),
-    [settings.dateFormat, settings.timeFormat, settings.customDateFormat, settings.customTimeFormat]
+    (date: Date) =>
+      formatAppDateTime(date, { dateFormat, timeFormat, customDateFormat, customTimeFormat }),
+    [dateFormat, timeFormat, customDateFormat, customTimeFormat]
   );
 
   const fmtDateTimeShort = useCallback(
-    (date: Date) => formatAppDateTimeShort(date, settings),
-    [settings.dateFormat, settings.timeFormat, settings.customDateFormat, settings.customTimeFormat]
+    (date: Date) =>
+      formatAppDateTimeShort(date, { dateFormat, timeFormat, customDateFormat, customTimeFormat }),
+    [dateFormat, timeFormat, customDateFormat, customTimeFormat]
   );
 
   return { fmtDate, fmtTime, fmtTimeShort, fmtDateTime, fmtDateTimeShort };

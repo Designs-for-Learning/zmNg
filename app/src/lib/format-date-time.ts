@@ -16,26 +16,29 @@ interface FormatSettings {
   customTimeFormat: string;
 }
 
+type DateSettings = Pick<FormatSettings, 'dateFormat' | 'customDateFormat'>;
+type TimeSettings = Pick<FormatSettings, 'timeFormat' | 'customTimeFormat'>;
+
 /** Resolve the date-fns format string for dates */
-function resolveDatePattern(s: FormatSettings): string {
+function resolveDatePattern(s: DateSettings): string {
   if (s.dateFormat === 'custom') return s.customDateFormat || 'MMM d';
   return s.dateFormat || 'MMM d';
 }
 
 /** Resolve the date-fns format string for times */
-function resolveTimePattern(s: FormatSettings): string {
+function resolveTimePattern(s: TimeSettings): string {
   if (s.timeFormat === 'custom') return s.customTimeFormat || 'h:mm a';
   return (s.timeFormat || '12h') === '12h' ? 'h:mm:ss a' : 'HH:mm:ss';
 }
 
 /** Resolve time pattern without seconds */
-function resolveTimePatternShort(s: FormatSettings): string {
+function resolveTimePatternShort(s: TimeSettings): string {
   if (s.timeFormat === 'custom') return s.customTimeFormat || 'h:mm a';
   return (s.timeFormat || '12h') === '12h' ? 'h:mm a' : 'HH:mm';
 }
 
 /** Format a date (no time) according to user settings */
-export function formatAppDate(date: Date, settings: FormatSettings): string {
+export function formatAppDate(date: Date, settings: DateSettings): string {
   try {
     return dateFnsFormat(date, resolveDatePattern(settings));
   } catch (error) {
@@ -45,7 +48,7 @@ export function formatAppDate(date: Date, settings: FormatSettings): string {
 }
 
 /** Format time only (with seconds) according to user settings */
-export function formatAppTime(date: Date, settings: FormatSettings): string {
+export function formatAppTime(date: Date, settings: TimeSettings): string {
   try {
     return dateFnsFormat(date, resolveTimePattern(settings));
   } catch (error) {
@@ -55,7 +58,7 @@ export function formatAppTime(date: Date, settings: FormatSettings): string {
 }
 
 /** Format time only (without seconds) according to user settings */
-export function formatAppTimeShort(date: Date, settings: FormatSettings): string {
+export function formatAppTimeShort(date: Date, settings: TimeSettings): string {
   try {
     return dateFnsFormat(date, resolveTimePatternShort(settings));
   } catch (error) {

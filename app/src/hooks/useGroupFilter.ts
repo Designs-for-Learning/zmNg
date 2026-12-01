@@ -52,13 +52,14 @@ export function useGroupFilter(): UseGroupFilterReturn {
 
   const selectedGroupId = settings.selectedGroupId;
 
+  const profileId = currentProfile?.id;
   const setSelectedGroup = useCallback(
     (groupId: string | null) => {
-      if (currentProfile?.id) {
-        updateProfileSettings(currentProfile.id, { selectedGroupId: groupId });
+      if (profileId) {
+        updateProfileSettings(profileId, { selectedGroupId: groupId });
       }
     },
-    [currentProfile?.id, updateProfileSettings]
+    [profileId, updateProfileSettings]
   );
 
   const clearGroupFilter = useCallback(() => {

@@ -108,14 +108,15 @@ export const MonitorWidget = memo(function MonitorWidget({ monitorIds, objectFit
     });
 
     // Filter out deleted monitors
+    const monitorList = monitorsData?.monitors;
     const activeMonitorIds = useMemo(() => {
-        if (!monitorsData?.monitors) return monitorIds;
+        if (!monitorList) return monitorIds;
 
-        const enabledMonitors = filterEnabledMonitors(monitorsData.monitors);
+        const enabledMonitors = filterEnabledMonitors(monitorList);
         const enabledIds = new Set(enabledMonitors.map(m => m.Monitor.Id));
 
         return monitorIds.filter(id => enabledIds.has(id));
-    }, [monitorIds, monitorsData?.monitors]);
+    }, [monitorIds, monitorList]);
 
     if (!monitorIds || monitorIds.length === 0) {
         return (

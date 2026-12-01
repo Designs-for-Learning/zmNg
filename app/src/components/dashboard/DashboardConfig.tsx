@@ -59,9 +59,10 @@ export function DashboardConfig() {
     });
 
     // Filter out deleted monitors
+    const monitorList = monitors?.monitors;
     const enabledMonitors = useMemo(() => {
-        return monitors?.monitors ? filterEnabledMonitors(monitors.monitors) : [];
-    }, [monitors?.monitors]);
+        return monitorList ? filterEnabledMonitors(monitorList) : [];
+    }, [monitorList]);
 
     /**
      * Get default title for a widget type
