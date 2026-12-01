@@ -25,7 +25,7 @@ import { useDateTimeFormat } from '../hooks/useDateTimeFormat';
 import { downloadEventVideo } from '../lib/download';
 import { getOrientedResolution } from '../lib/monitor-rotation';
 import { toast } from 'sonner';
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { createElement, useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { log, LogLevel } from '../lib/logger';
 import { generateEventMarkers, type VideoMarker } from '../lib/video-markers';
@@ -126,7 +126,7 @@ export default function EventDetail() {
   }, [id, monitorData]);
 
   // Pinch-to-zoom and pan for event video/image
-  const zoomPan = useZoomPan({ maxScale: 4 });
+  const { ref: zoomRef, innerRef: zoomInnerRef, ...zoomPan } = useZoomPan({ maxScale: 4 });
 
   const orientedResolution = useMemo(
     () => getOrientedResolution(
@@ -226,15 +226,10 @@ export default function EventDetail() {
           <div>
             <h1 className="text-sm sm:text-base font-semibold truncate max-w-[200px] sm:max-w-none">{event.Event.Name}</h1>
             <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground">
-              {(() => {
-                const CauseIcon = getEventCauseIcon(event.Event.Cause);
-                return (
-                  <Badge variant="outline" className="text-[10px] h-4 gap-1">
-                    <CauseIcon className="h-3 w-3" />
-                    {event.Event.Cause}
-                  </Badge>
-                );
-              })()}
+              <Badge variant="outline" className="text-[10px] h-4 gap-1">
+                {createElement(getEventCauseIcon(event.Event.Cause), { className: 'h-3 w-3' })}
+                {event.Event.Cause}
+              </Badge>
               {monitorData && (
                 <span className="hidden sm:inline">{monitorData.Monitor.Name}</span>
               )}
@@ -337,11 +332,11 @@ export default function EventDetail() {
             ) : (
               // MP4 video playback
               <Card
-                ref={zoomPan.ref}
+                ref={zoomRef}
                 className="overflow-hidden shadow-2xl border-0 ring-1 ring-border/20 bg-black touch-none relative"
               >
                 <div className="aspect-video relative">
-                  <div ref={zoomPan.innerRef}>
+                  <div ref={zoomInnerRef}>
                     <VideoPlayer
                       src={videoUrl}
                       type="video/mp4"

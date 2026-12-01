@@ -6,7 +6,7 @@
  * It is used in event lists and grids.
  */
 
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDateTimeFormat } from '../../hooks/useDateTimeFormat';
 import { Card } from '../ui/card';
@@ -131,15 +131,10 @@ function EventCardComponent({ event, monitorName, thumbnailUrl, objectFit = 'con
                     )}
                   />
                 </button>
-                {(() => {
-                  const CauseIcon = getEventCauseIcon(event.Cause);
-                  return (
-                    <Badge variant="outline" className="text-[10px] sm:text-xs gap-1">
-                      <CauseIcon className="h-3 w-3" />
-                      {event.Cause}
-                    </Badge>
-                  );
-                })()}
+                <Badge variant="outline" className="text-[10px] sm:text-xs gap-1">
+                  {createElement(getEventCauseIcon(event.Cause), { className: 'h-3 w-3' })}
+                  {event.Cause}
+                </Badge>
               </div>
             </div>
 
