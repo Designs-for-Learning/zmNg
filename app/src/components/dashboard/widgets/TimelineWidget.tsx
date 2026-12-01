@@ -16,7 +16,7 @@ import {
     differenceInHours
 } from 'date-fns';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { useTheme } from '../../theme-provider';
+import { useTheme } from '../../theme-context';
 import { useTranslation } from 'react-i18next';
 import { useDateTimeFormat } from '../../../hooks/useDateTimeFormat';
 import { Button } from '../../ui/button';

@@ -17,7 +17,7 @@ import { cn } from '../../lib/utils';
 import { log, LogLevel } from '../../lib/logger';
 import type { VideoMarker } from '../../lib/video-markers';
 import type { MarkerConfig } from '../../types/videojs-markers';
-import { usePip } from '../../contexts/PipContext';
+import { usePip } from '../../contexts/pip-context';
 import { Pip } from '../../plugins/pip';
 
 interface VideoPlayerProps {

@@ -6,28 +6,15 @@
  * CSS class to the document root.
  */
 
-import { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react"
+import { useEffect, useMemo, useState, useCallback } from "react"
 import { useProfileStore } from '../stores/profile';
-import { useSettingsStore, type ThemePreference } from '../stores/settings';
-
-type Theme = ThemePreference
+import { useSettingsStore } from '../stores/settings';
+import { ThemeProviderContext, type Theme } from './theme-context';
 
 type ThemeProviderProps = {
     children: React.ReactNode
     defaultTheme?: Theme
 }
-
-type ThemeProviderState = {
-    theme: Theme
-    setTheme: (theme: Theme) => void
-}
-
-const initialState: ThemeProviderState = {
-    theme: "system",
-    setTheme: () => null,
-}
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 
 /**
  * ThemeProvider component that wraps the application to provide theme context.
@@ -96,19 +83,4 @@ export function ThemeProvider({
             {children}
         </ThemeProviderContext.Provider>
     )
-}
-
-/**
- * Hook to access the theme context.
- *
- * @returns The current theme state and setter
- * @throws Error if used outside of a ThemeProvider
- */
-export const useTheme = () => {
-    const context = useContext(ThemeProviderContext)
-
-    if (context === undefined)
-        throw new Error("useTheme must be used within a ThemeProvider")
-
-    return context
 }

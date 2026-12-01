@@ -13,7 +13,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "./ui/dropdown-menu"
-import { useTheme } from "./theme-provider"
+import { useTheme } from "./theme-context"
 import { useTranslation } from "react-i18next"
 
 /**

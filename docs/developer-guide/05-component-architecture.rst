@@ -627,7 +627,8 @@ Wrapper around HTML5 video with Ionic integration.
 PipContext
 ~~~~~~~~~~
 
-**Location**: ``src/contexts/PipContext.tsx``
+**Location**: ``src/contexts/PipContext.tsx`` (``PipProvider``) and
+``src/contexts/pip-context.ts`` (context, types and ``usePip()``)
 
 Provides ``PipProvider`` and ``usePip()`` hook for Picture-in-Picture
 video that survives route changes.
