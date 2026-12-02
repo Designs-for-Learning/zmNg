@@ -195,6 +195,9 @@
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
     },
+    "cssstyle": {
+      "@asamuzakjp/css-color": "^7.0.1"
+    },
     "@wdio/mocha-framework": {
       "mocha": "~11.3.0"
     }
