@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (charts and timeline):** two libraries that ship inside
+  the app are updated. es-toolkit, used by the dashboard Timeline
+  widget's chart, moves from 1.42.0 to 1.53.2; older releases let
+  crafted input change built-in object behaviour (GHSA-9qjg-mfqr-5gqq,
+  GHSA-mc5p-3gj7-h877 and two related advisories). xss, which the
+  Timeline screen uses to clean event text, moves from 1.0.15 to
+  1.0.17 (GHSA-f256-xhmq-qx5v); the Timeline uses the default
+  settings, which the advisory does not affect. The chart and the
+  Timeline work as before.
+- **Security (build tools):** the tools used to build the Android
+  and iOS apps are updated: node-tar 8.1.0, which the Capacitor
+  command-line tool uses to unpack its own project templates
+  (CVE-2026-140118 to CVE-2026-140252 and five later advisories),
+  websocket-driver 0.8.3 (three advisories), css-what 8.1.0
+  (CVE-2026-141401), addressable 2.10.0 for the release-notes tool
+  (CVE-2026-141524 to CVE-2026-141539), and several test and lint
+  tools. These run only on the build machine and are not part of the
+  installed app; no change for users.
+
 ## zmNg-1.2.19 (2026-12-01)
 
 **Changed:**
