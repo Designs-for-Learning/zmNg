@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.20 (2026-12-02)
+
 **Fixed:**
 
 - **Security (charts and timeline):** two libraries that ship inside
