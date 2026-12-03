@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.21 (2026-12-02)
+
 **Fixed:**
 
 - **Security (Android app):** Guava, a Google library the Android
