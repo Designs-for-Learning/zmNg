@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (Android app):** Guava, a Google library the Android
+  app's video player pulls in, moves from 33.7.2 to 33.8.0
+  (CVE-2026-118042, rated low). Older releases could be slowed down
+  when crafted data is loaded into two of its collection types.
+- **Security (Firebase library):** protobufjs moves from 7.6.5 to
+  7.6.6 (CVE-2026-137194, CVE-2026-137193); older releases could
+  crash or misread malformed messages. It is installed with the
+  Firebase library but only used by Firebase's Node.js database code,
+  which the app does not use; push notifications are unaffected.
+- **Security (build tools):** the tools used to build and check the
+  app are updated: brace-expansion 1.1.22 and 2.1.8
+  (GHSA-6jwq-xf8q-xcwh) and faraday-http-cache 2.8.0 for the
+  release-notes tool (GHSA-p8jg-8p9f-pgmr, GHSA-c33f-42f2-gwcc).
+  These run only on the build machine and are not part of the
+  installed app; no change for users.
+
 ## zmNg-1.2.20 (2026-12-02)
 
 **Fixed:**
