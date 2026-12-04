@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (build and test tools):** dom-serializer moves from
+  1.4.1 and 2.0.0 to 3.2.0 (GHSA-q2fm-67v7-6h8w, GHSA-w993-rw2g-cjqj)
+  and node-tar from 8.1.0 to 8.1.2 (GHSA-hjrx-998g-jwmr). dom-serializer
+  turns parsed HTML back into text for the automated device tests and
+  the icon generator; node-tar unpacks the Capacitor command-line
+  tool's own project templates. These run only on the build machine
+  and are not part of the installed app; no change for users.
+- **Known issue (test tools):** domutils 2.8.0 and 3.2.2 stay in the
+  build and test tools for now (GHSA-42h4-gpjh-8xhf,
+  GHSA-67qx-9g9r-35qr and four related advisories). The fixed 4.x
+  release drops functions that the HTML tools used by the device tests
+  still need, and no newer release of those tools accepts it yet. They
+  only read pages from the app itself and are not part of the
+  installed app.
+
 ## zmNg-1.2.21 (2026-12-02)
 
 **Fixed:**
