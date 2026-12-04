@@ -174,7 +174,7 @@
     "parse5-parser-stream": "^8.1.1",
     "css-what": "^8.1.0",
     "@capacitor/cli": {
-      "tar": "^8.0.5"
+      "tar": "^8.1.2"
     },
     "@wdio/utils": {
       "@puppeteer/browsers": "^3.2.2",
