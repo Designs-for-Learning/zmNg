@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.22 (2026-12-04)
+
 **Fixed:**
 
 - **Security (build and test tools):** dom-serializer moves from
