@@ -47,6 +47,7 @@
     "parse5-htmlparser2-tree-adapter": "^8.0.2",
     "parse5-parser-stream": "^8.1.1",
     "css-what": "^8.1.0",
+    "dom-serializer": "^3.2.0",
     "@wdio/utils": {
       "@puppeteer/browsers": "^3.2.2",
       "geckodriver": "^7.0.0"
