@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.23 (2026-12-06)
+
 **Fixed:**
 
 - **Security (test and build tools):** undici, the HTTP client the
