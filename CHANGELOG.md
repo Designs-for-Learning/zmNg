@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (test and build tools):** undici, the HTTP client the
+  automated device tests use, moves from 6.29.1 and 7.30.2 to 6.29.2
+  and 7.30.5 (GHSA-5p8q-mfqp-v63m, GHSA-fgj4-8x8v-fqhm,
+  GHSA-h5rf-4xrf-76mc, GHSA-8gc2-q8ww-ghwg and nine related
+  advisories). flatted, used by the code checker's cache, moves from
+  3.5.1 to 3.6.1 (GHSA-w3xw-5r53-33f3), and node-tar, which unpacks
+  the Capacitor command-line tool's project templates, from 8.1.2 to
+  8.1.3 (GHSA-9pfw-68pj-348w). These run only on the build machine
+  and are not part of the installed app; no change for users.
+- **Known issue (documentation tools):** docutils stays at 0.22.4 in
+  the documentation build (CVE-2026-144965, fixed in 0.23.1). The
+  documentation theme does not accept docutils 0.23 yet. The
+  documentation is built only from this project's own files and is
+  not part of the app.
+- **Known issue (test tools):** domutils 2.8.0 and 3.2.2 remain, as
+  noted in zmNg-1.2.22; no newer release of the HTML tools used by
+  the device tests accepts the fixed 4.x release yet.
+
 ## zmNg-1.2.22 (2026-12-04)
 
 **Fixed:**
