@@ -2,6 +2,30 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (desktop app):** libraries that the desktop app's
+  framework uses to handle web addresses and text are updated: the
+  Unicode text libraries move to 2.4.0 (zerovec 0.11.9,
+  GHSA-7fx9-626j-vqph, GHSA-3jjw-63vg-v3hh), smallvec from 1.15.1 to
+  1.16.6 (GHSA-826h-qf7w-83mw), block-buffer from 0.12.1 to 0.12.2
+  (GHSA-5pq6-3fh2-3h7f) and bumpalo from 3.20.2 to 3.20.4
+  (GHSA-j7wg-xg3h-2pr6). Older releases could misread malformed
+  data in rare cases. No visible change for users.
+- **Security (test tools):** ws, the WebSocket library used by the
+  automated tests, moves from 8.23.1 to 8.23.2 (GHSA-w7p6-25gg-jppr,
+  GHSA-rx28-c24h-x234); older releases could crash or hold on to
+  memory when sent malformed messages. The installed app uses the
+  WebSocket support built into the device instead; no change for
+  users.
+- **Known issue (build tools):** the CSS tools used during the build
+  (lightningcss and Tailwind's engine) contain a component with
+  published advisories that no release of those tools has picked up
+  yet. They only process the project's own style sheets and are not
+  part of the app.
+- **Known issue:** diff, domutils and docutils remain as noted in
+  zmNg-1.2.24.
+
 ## zmNg-1.2.24 (2026-12-10)
 
 **Fixed:**
