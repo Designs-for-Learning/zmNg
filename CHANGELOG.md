@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.25 (2026-12-10)
+
 **Fixed:**
 
 - **Security (desktop app):** libraries that the desktop app's
