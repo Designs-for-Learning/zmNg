@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.24 (2026-12-10)
+
 **Fixed:**
 
 - **Security (desktop app):** serde_json, the JSON library the
