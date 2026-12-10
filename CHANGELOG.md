@@ -2,6 +2,35 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (desktop app):** serde_json, the JSON library the
+  desktop app's framework uses to pass messages between the window
+  and the app, moves from 1.0.149 to 1.0.157 (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659). Older releases could crash
+  on deeply nested JSON or accept unchecked raw JSON. No visible
+  change for users.
+- **Security (build and test tools):** plist, which reads the iOS
+  project's settings files, moves from 5.1.0 to 5.1.3
+  (CVE-2026-148718); node-tar, which unpacks the Capacitor
+  command-line tool's project templates, from 8.1.3 to 8.1.7
+  (GHSA-qxp6-2fh7-hvwj, GHSA-q6pp-gp3x-fc7h, GHSA-5vw7-xqq4-x9hg,
+  GHSA-2h56-6pjq-xv8m); js-yaml, used by the code checker and test
+  runner, from 4.3.2 to 4.3.3 (GHSA-2xrw-5p2q-h55j); and glob and
+  minimatch, which match file names, from 14.0.7 and 11.0.10 to
+  14.0.9 and 11.0.12 (GHSA-hp5p-9wvv-f553, GHSA-c2rc-mfgr-7g6v,
+  GHSA-2mvf-44v5-7m6v, GHSA-49wm-jrhm-7jr8). These run only on the
+  build machine and are not part of the installed app; no change for
+  users.
+- **Known issue (test tools):** diff 5.2.2, 8.0.3 and 8.0.4 remain
+  (CVE-2026-147505); no fixed release has been published yet. It is
+  used only by the test and build tools, which do not apply patches
+  from outside the project.
+- **Known issue:** domutils 2.8.0 and 3.2.2 (test tools) and
+  docutils 0.22.4 (documentation tools) remain, as noted in
+  zmNg-1.2.23; the tools that depend on them have not released
+  versions that accept the fixes.
+
 ## zmNg-1.2.23 (2026-12-06)
 
 **Fixed:**
