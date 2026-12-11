@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (build tools):** **Rollup**, which bundles the app's
+  code during the build, moves from 4.62.2 to 4.70.2. Its native
+  component was built with a version of the napi library that has
+  published advisories (GHSA-7qh9-r57w-m46c, GHSA-hwjc-hcp6-3fhx and
+  earlier napi-rs advisories). Rollup only processes the project's
+  own source files on the build machine and is not part of the
+  installed app; no change for users.
+
 ## zmNg-1.2.26 (2026-12-11)
 
 **Fixed:**
