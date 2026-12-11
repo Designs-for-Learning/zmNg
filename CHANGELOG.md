@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (build tooling):** the **Gradle** build tool used to
+  compile the Android app moves from 8.14.8 to 8.14.9, fixing two
+  advisories (GHSA-586q-8676-p43g, GHSA-882j-w269-vr32). Older
+  releases let a published build plugin run its own code during the
+  build, and could fetch build libraries from a repository they were
+  meant to be excluded from. They concern build machines only;
+  nothing in the installed app changes.
+- **Known issue:** diff, domutils, docutils and the CSS build tools'
+  napi component remain as noted in zmNg-1.2.24 and zmNg-1.2.25;
+  none of the tools involved has released a version that accepts
+  the fixes.
+
 ## zmNg-1.2.25 (2026-12-10)
 
 **Fixed:**
