@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.26 (2026-12-11)
+
 **Fixed:**
 
 - **Security (build tooling):** the **Gradle** build tool used to
