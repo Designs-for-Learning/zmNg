@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.27 (2026-12-11)
+
 **Fixed:**
 
 - **Security (build tools):** **Rollup**, which bundles the app's
