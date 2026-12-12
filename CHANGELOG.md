@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.28 (2026-12-12)
+
 **Fixed:**
 
 - **Security (developer tools):** the **icon and splash-screen
