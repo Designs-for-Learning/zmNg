@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (developer tools):** the **icon and splash-screen
+  generator** used during development now reads web pages with
+  node-html-parser 9.0.20 instead of 5.4.2. The old release used a
+  version of the domutils library with published advisories
+  (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and three others); the
+  new one uses the fixed domutils 4.1.2. The generator runs only on
+  a developer's machine and is not part of the installed app; no
+  change for users.
+- **Known issue:** the test tools' copy of domutils (3.2.2, under
+  WebdriverIO's cheerio), diff, docutils and the CSS build tools'
+  napi component remain as noted in zmNg-1.2.26; none of the tools
+  involved has released a version that accepts the fixes.
+
 ## zmNg-1.2.27 (2026-12-11)
 
 **Fixed:**
