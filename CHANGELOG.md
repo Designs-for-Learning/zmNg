@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security:** the **translation library** (i18next) that shows the
+  app in English, German, Spanish, French and Chinese moves from
+  27.2.10 to 27.2.13, fixing advisory GHSA-8wxj-2q28-5gvw. The app
+  does not use the feature the advisory describes; no change for
+  users.
+- **Security (developer tools):** the **file-matching library** (glob)
+  used by the test and packaging tools moves from 14.0.9 to 15.0.5,
+  fixing advisory GHSA-ph72-6qx5-m2gq. These tools run only on a
+  developer's machine and are not part of the installed app.
+- **Security (documentation site):** the **documentation build** now
+  requires urllib3 2.8.1, fixing four advisories (CVE-2026-141412 to
+  CVE-2026-141415). This affects only how the online guide is built.
+- **Known issue:** the test tools' copy of domutils (3.2.2, under
+  WebdriverIO's cheerio), diff, docutils and the CSS build tools'
+  napi component remain as noted in zmNg-1.2.26; none of the tools
+  involved has released a version that accepts the fixes.
+
 ## zmNg-1.2.28 (2026-12-12)
 
 **Fixed:**
