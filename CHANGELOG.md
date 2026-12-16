@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.30 (2026-12-16)
+
 **Fixed:**
 
 - **Security (developer tools):** the **version-checking library**
