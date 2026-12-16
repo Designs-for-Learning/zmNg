@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (developer tools):** the **version-checking library**
+  (semver) used by the build tools and the Capacitor command-line
+  tool moves to 6.3.2 and 7.8.6, fixing advisory GHSA-rfgr-cjwv-66j6
+  (CVE-2026-137201), where a very long version range could stall the
+  tool. It only reads the project's own package information on a
+  developer's machine and is not part of the installed app; no change
+  for users.
+- **Security (developer tools):** the **archive library** (tar) used
+  by the Capacitor command-line tool moves from 8.1.7 to 8.1.9,
+  fixing advisory GHSA-4fq2-59rh-c7cw. It runs only on a developer's
+  machine and is not part of the installed app.
+- **Known issue:** the test tools' copy of domutils (3.2.2, under
+  WebdriverIO's cheerio), diff, docutils and the CSS build tools'
+  napi component remain as noted in zmNg-1.2.26; none of the tools
+  involved has released a version that accepts the fixes.
+
 ## zmNg-1.2.29 (2026-12-15)
 
 **Fixed:**
