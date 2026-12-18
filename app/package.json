@@ -197,7 +197,7 @@
       "minimatch": "^5.1.9"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.12"
+      "minimatch": "^11.0.15"
     },
     "cssstyle": {
       "@asamuzakjp/css-color": "^7.0.1"
