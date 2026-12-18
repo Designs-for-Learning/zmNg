@@ -1,5 +1,5 @@
 sphinx>=7.0
-sphinx-rtd-theme>=2.0
+sphinx-rtd-theme>=3.1.1  # first release that accepts docutils 0.23
 myst-parser>=3.0
 sphinx-copybutton>=0.5
 
@@ -7,9 +7,10 @@ sphinx-copybutton>=0.5
 # past these already; they stop an old environment from satisfying the
 # ranges with a release that has a published advisory. Each floor is the
 # lowest release that clears every advisory for that package. Needs
-# Python 3.10 or newer.
+# Python 3.13 or newer: docutils 0.23 needs Sphinx 9.2, which needs 3.13.
 babel>=2.9.1
 certifi>=2026.10.19  # GHSA-6q48-6c7w-9gw2: drops the emSign root whose intermediate CA keys were compromised, keeps the sound emSign roots; floor only, never cap
+docutils>=0.23.1  # CVE-2026-144965
 idna>=3.15
 jinja2>=3.1.6
 markdown-it-py>=2.2.0
