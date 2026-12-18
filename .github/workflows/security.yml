@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0  # gitleaks scans full git history
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install scanners
         run: |
           python -m pip install --quiet pip-audit bandit
