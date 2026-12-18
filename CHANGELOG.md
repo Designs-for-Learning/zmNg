@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.31 (2026-12-18)
+
 **Fixed:**
 
 - **Security (developer tools):** the **file-matching library**
