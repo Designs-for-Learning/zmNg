@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (developer tools):** the **file-matching library**
+  (minimatch) used by the linter, the test tools and the Capacitor
+  command-line tool moves to 11.0.15, and its pattern engine
+  (@isaacs/nonrecursive-glob-match) to 1.1.4, fixing advisories
+  GHSA-x3pc-7mcg-p4r2 and GHSA-5r2g-5pfx-4x5m, where a crafted
+  pattern could use a lot of memory or time. These tools only match
+  the project's own file patterns on a developer's machine and are
+  not part of the installed app; no change for users.
+- **Security (documentation site):** the **documentation build** now
+  uses docutils 0.23.1 or newer, fixing CVE-2026-144965, where an
+  image in a page could embed a local file from the build machine.
+  This needs Sphinx 9.2, so building the documentation now needs
+  Python 3.13 or newer. This affects only how the online guide is
+  built.
+- **Known issue:** the test tools' copy of domutils (3.2.2, under
+  WebdriverIO's cheerio), diff and the CSS build tools' napi
+  component remain as noted in zmNg-1.2.26; none of the tools
+  involved has released a version that accepts the fixes.
+
 ## zmNg-1.2.30 (2026-12-16)
 
 **Fixed:**
