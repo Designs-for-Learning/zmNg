@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.32 (2026-12-20)
+
 **Fixed:**
 
 - **Security:** the **translation library** (i18next) that shows the
