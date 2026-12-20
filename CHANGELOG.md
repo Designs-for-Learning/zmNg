@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security:** the **translation library** (i18next) that shows the
+  app in English, German, Spanish, French and Chinese moves from
+  27.2.13 to 27.2.16, fixing advisory GHSA-5xg9-f724-hv46. The app's
+  translations do not use the feature the advisory describes; no
+  change for users.
+- **Security (developer tools):** the **WebSocket library** (ws) used
+  by the mock notification server and the test tools moves from
+  8.23.2 to 8.23.4, fixing advisories GHSA-25qv-j4h4-x525 and
+  GHSA-8862-65x6-997w, where a crafted message could stall the
+  process. It is not part of the installed app.
+- **Security (developer tools):** the **object-merging library**
+  (deepmerge-ts) used by the WebdriverIO test tools moves from 8.0.2
+  to 8.0.3, fixing advisory GHSA-5gm6-v9gj-3pwc. It only merges the
+  test tools' own settings and is not part of the installed app.
+- **Known issue:** the test tools' copy of domutils (3.2.2, under
+  WebdriverIO's cheerio), diff and the CSS build tools' napi
+  component remain as noted in zmNg-1.2.26; none of the tools
+  involved has released a version that accepts the fixes.
+
 ## zmNg-1.2.31 (2026-12-18)
 
 **Fixed:**
