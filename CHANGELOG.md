@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.33 (2026-12-23)
+
 **Fixed:**
 
 - **Security (release tools):** the **HTTP libraries** (protocol-http1
