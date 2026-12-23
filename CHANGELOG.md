@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (release tools):** the **HTTP libraries** (protocol-http1
+  and protocol-http2) used by the script that drafts the release notes
+  move from 0.37.0 to 0.42.0 and from 0.24.0 to 0.29.3, fixing
+  advisories GHSA-79g5-28vp-5jx7 (request smuggling) and
+  GHSA-wqfj-w7w8-c4x5 (memory exhaustion). The script only makes
+  requests to GitHub from a developer's machine, and the libraries are
+  not part of the installed app; no change for users.
+- **Known issue:** the test tools' copies of domutils (3.2.2, under
+  WebdriverIO's cheerio) and zip.js (2.15.0, under the browser driver
+  downloaders) have open advisories. For domutils, no release of the
+  tools accepts the fix. The zip.js fix came out on 2026-12-23 and
+  follows in a later release; the advisory is about writing zip files,
+  and the downloaders only read them. diff and the CSS build tools'
+  napi component remain as noted in zmNg-1.2.26.
+
 ## zmNg-1.2.32 (2026-12-20)
 
 **Fixed:**
