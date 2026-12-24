@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.34 (2026-12-24)
+
 **Fixed:**
 
 - **Security (desktop app):** the **list-storage library** (smallvec)
