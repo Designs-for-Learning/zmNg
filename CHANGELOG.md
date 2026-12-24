@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (desktop app):** the **list-storage library** (smallvec)
+  inside the desktop app moves from 1.16.6 to 1.16.7, fixing
+  CVE-2026-158950. The flaw is in an optional feature that the desktop
+  app does not switch on, so earlier versions were not exposed; no
+  change for users.
+- **Security (developer tools):** the **text-comparison library**
+  (diff) used by the test tools and the app-icon generator moves from
+  5.2.2, 8.0.3 and 8.0.4 to 10.0.1, fixing CVE-2026-147505, where a
+  patch file with thousands of sections could crash the process. The
+  tools only compare text and do not apply patch files, and the
+  library is not part of the installed app. This closes the diff
+  known issue carried since zmNg-1.2.24.
+- **Security (developer tools):** the **zip library** (zip.js) used by
+  the test tools' browser driver downloaders moves from 2.15.0 to
+  2.28.1, fixing advisory GHSA-gc4v-h846-9f36. The advisory is about
+  writing zip files, and the downloaders only read them. This closes
+  the zip.js known issue in zmNg-1.2.33.
+- **Known issue:** the test tools' copy of domutils (3.2.2, under
+  WebdriverIO's cheerio) and the CSS build tools' napi component
+  remain as noted in zmNg-1.2.26, and css-select (7.0.0, under the
+  app-icon generator) has an open advisory, CVE-2026-156578, with no
+  fixed release. None of them is part of the installed app.
+
 ## zmNg-1.2.33 (2026-12-23)
 
 **Fixed:**
