@@ -176,7 +176,7 @@
     "diff": "^10.0.1",
     "dom-serializer": "^3.2.0",
     "@capacitor/cli": {
-      "tar": "^8.1.6"
+      "tar": "^8.2.2"
     },
     "@capacitor/assets": {
       "node-html-parser": "^9.0.20"
