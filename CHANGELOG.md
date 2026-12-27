@@ -2,6 +2,33 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **Security (app):** the **translation library** (i18next) moves from
+  27.2.16 to 27.2.17, fixing advisory GHSA-w4q2-6pcp-m7vr, where a very
+  long value could freeze the app if a translation inserted it in a
+  special unescaped form. No translation in the app uses that form, so
+  earlier versions were not exposed; no change for users.
+- **Security (developer tools):** the **file-matching libraries** (glob,
+  minimatch and their helpers) used by the build and test tools move to
+  15.0.14 and 11.0.26, fixing GHSA-69rp-mmxg-f33g, GHSA-p9q2-3w37-w9wr,
+  GHSA-5prq-qm3m-j776 and GHSA-w4g8-mp59-hhc3. They only see file
+  patterns from this project.
+- **Security (developer tools):** the **archive library** (tar) used by
+  the Capacitor command line moves from 8.1.9 to 8.2.2, fixing
+  GHSA-q375-c72j-q2hj and GHSA-h4px-73qx-fmc4. Both affect Windows only,
+  and the tool only unpacks templates that ship with Capacitor.
+- **Security (developer tools):** the **settings-merge library**
+  (deepmerge-ts) used by the test tools moves from 8.0.3 to 9.0.0,
+  fixing GHSA-p5px-fvmx-hxch, and the **zip library** (zip.js) used by
+  their browser driver downloaders moves from 2.28.1 to 2.28.2, fixing
+  GHSA-x67q-r8fh-whpp. Neither is part of the installed app.
+- **Known issue:** the test tools' copy of domutils (3.2.2) and the CSS
+  build tools' napi component remain as noted in zmNg-1.2.26, and
+  css-select (7.0.0, under the app-icon generator) now has two open
+  advisories, CVE-2026-156578 and CVE-2026-160132, with no fixed
+  release. None of them is part of the installed app.
+
 ## zmNg-1.2.34 (2026-12-24)
 
 **Fixed:**
