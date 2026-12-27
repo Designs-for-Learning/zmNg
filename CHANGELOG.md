@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.35 (2026-12-27)
+
 **Fixed:**
 
 - **Security (app):** the **translation library** (i18next) moves from
