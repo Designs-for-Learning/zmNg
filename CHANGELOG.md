@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **No change for users:** this release only updates tools used to build
+  and test the app. None of them is part of the installed app.
+- **Security (developer tools):** the **settings-passing library**
+  (serialize-javascript) used by the test runner moves from 7.1.4 to
+  7.1.7, fixing GHSA-pvwm-frj8-54gg, GHSA-37mx-v3p9-3rvr,
+  GHSA-52rr-x8hm-qr74, GHSA-fr8f-rcx7-gghp, GHSA-qrq7-fmqm-q3p5,
+  GHSA-qw9h-vcf8-hv3p, GHSA-3hpc-f82v-ffgc and GHSA-vjpf-h2p4-v7m5. The
+  test runner only passes its own settings through it.
+- **Security (developer tools):** the **zip library** (zip.js) used by
+  the test tools' browser driver downloaders moves from 2.28.2 to 2.30.0,
+  fixing GHSA-4fwg-p7fx-7p2p, where a small crafted zip file could expand
+  to a very large size.
+- **Security (developer tools):** the **cookie library** (tough-cookie)
+  used by the simulated browser in the unit tests moves from 6.0.0 to
+  6.1.1, which has security fixes for cookie name checks and for very
+  large cookie stores.
+- **Security (developer tools):** the **archive library** (tar) used by
+  the Capacitor command line moves from 8.2.2 to 8.2.3, which refuses
+  overlong owner names in an archive. The tool only unpacks templates
+  that ship with Capacitor.
+- **Known issue:** domutils (3.2.2), css-select (7.0.0) and the CSS build
+  tools' napi component remain as noted in zmNg-1.2.35.
+
 ## zmNg-1.2.35 (2026-12-27)
 
 **Fixed:**
