@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **No change for users:** this release only updates a tool used to build
+  and test the app. It is not part of the installed app.
+- **Security (developer tools):** the **proxy connection library**
+  (https-proxy-agent) used by the test tools moves from 7.0.6 to 7.0.7.
+  When a secure connection went through a web proxy, the older version
+  could accept certain replies from the proxy as if they came from the
+  real site, without a certificate check. The new version stops with an
+  error instead. It only matters to a developer whose computer is set up
+  to use a proxy.
+- **Known issue:** domutils (3.2.2), css-select (7.0.0) and the CSS build
+  tools' napi component remain as noted in zmNg-1.2.35.
+
 ## zmNg-1.2.36 (2026-12-28)
 
 **Fixed:**
