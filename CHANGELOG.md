@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## zmNg-1.2.37 (2026-12-29)
+
 **Fixed:**
 
 - **No change for users:** this release only updates a tool used to build
