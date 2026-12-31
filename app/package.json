@@ -186,7 +186,7 @@
       "geckodriver": "^7.0.0"
     },
     "@firebase/firestore": {
-      "@grpc/grpc-js": "~1.13.6"
+      "@grpc/grpc-js": "~1.13.7"
     },
     "xcode": {
       "uuid": "^11.1.1"
