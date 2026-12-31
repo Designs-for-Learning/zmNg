@@ -2,6 +2,32 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- **No change for users:** this release only updates tools used to build
+  and test the app and removes a library the app never used. The app
+  itself is the same as zmNg-1.2.37 apart from its version number.
+- **Security (unused library):** the **socket library**
+  (socket.io-client) is removed. No part of the app used it, and it was
+  the only thing that brought in xmlhttprequest-ssl 2.1.2, which could
+  pass sign-in details to another site after a redirect
+  (CVE-2026-162206).
+- **Security (developer tools):** the **script runner** (tsx) used by the
+  test tools moves from 4.21.0 and 4.23.1 to 4.23.18, fixing
+  CVE-2026-160213, where another user on the same computer could plant
+  code in its temporary folder.
+- **Security (developer tools):** the **file-matching libraries** (glob,
+  minimatch and their helpers) used by the build and test tools move to
+  15.0.20 and 11.0.31, fixing GHSA-c239-qjhw-c3qg and
+  GHSA-j45f-28x4-x885. They only see file patterns from this project.
+- **Security (unused component):** the **gRPC library** (grpc-js) that
+  comes with Firebase moves from 1.13.6 to 1.13.7, fixing
+  CVE-2026-101915. The flaw affects gRPC servers only, and the app does
+  not contain this library.
+- **Known issue:** domutils (3.2.2), css-select (7.0.0 and 5.2.2) and the
+  CSS build tools' napi component remain as noted in zmNg-1.2.35; none
+  has a release that can be used yet.
+
 ## zmNg-1.2.37 (2026-12-29)
 
 **Fixed:**
