@@ -166,7 +166,7 @@
     "sharp": "^0.35.5",
     "serialize-javascript": "^7.1.7",
     "open": "^11.0.0",
-    "glob": "^15.0.14",
+    "glob": "^15.0.20",
     "plist": "^5.1.2",
     "parse5": "^8.1.1",
     "parse5-htmlparser2-tree-adapter": "^8.0.2",
@@ -195,7 +195,7 @@
       "minimatch": "^5.1.9"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.26"
+      "minimatch": "^11.0.31"
     },
     "cssstyle": {
       "@asamuzakjp/css-color": "^7.0.1"
